@@ -74,7 +74,7 @@ public class HealthController {
         } catch (Exception e) {
             db.put("status", "DOWN");
             db.put("error", e.getClass().getSimpleName() + ": " + e.getMessage());
-            db.put("hint", "请检查 application.yml 中的数据库密码，以及 MySQL 服务是否已启动");
+            db.put("hint", "请检查 backend/application-local.yml 中的数据库密码，以及 MySQL 服务是否已启动");
         }
         return db;
     }

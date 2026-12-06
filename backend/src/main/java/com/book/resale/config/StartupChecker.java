@@ -43,7 +43,7 @@ public class StartupChecker implements ApplicationRunner {
             log.error("数据库连接失败：{}", e.getMessage());
             log.error("请依次检查：");
             log.error("  1. MySQL 服务是否已启动（services.msc 中查看 MySQL80）");
-            log.error("  2. application.yml 中的 username / password 是否为你的本机账号");
+            log.error("  2. backend/application-local.yml 中的 password 是否填了你本机 MySQL 的密码（见 README 第 2 步）");
             log.error("  3. 是否已执行 03-数据库/init.sql 建库建表");
             log.error("注意：数据库不通不影响服务启动，但所有数据库相关接口都会失败");
             log.error("================================================");

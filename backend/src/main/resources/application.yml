@@ -7,12 +7,18 @@ spring:
 
   # ============================================================
   # 本机专属配置：数据库密码等敏感信息放 application-local.yml
-  # 该文件已被 .gitignore 排除，不会提交到仓库。
-  # 组员拉下代码后，自己在 resources 下新建 application-local.yml 填密码即可，
+  # 该文件已被 .gitignore 排除，不会提交到仓库，也不会打进 jar。
+  #
+  # 放在 backend/ 目录下（与 pom.xml 同级），不要放 src/main/resources，
+  # 否则会被编译进 jar —— 把 jar 发给别人就等于把密码发出去。
+  #
+  # 组员拉下代码后，在 backend/ 下新建 application-local.yml 填密码即可，
   # 不需要改本文件 —— 这样可以避免每次 git pull 都产生冲突。
   # ============================================================
   config:
-    import: optional:classpath:application-local.yml
+    import:
+      - optional:file:./application-local.yml
+      - optional:classpath:application-local.yml
 
   # ============================================================
   # 数据库连接
