@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import java.util.Comparator;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -43,9 +45,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.OK)
     public Result<Void> handleValid(MethodArgumentNotValidException e) {
-        String msg = e.getBindingResult().getFieldErrors().stream()
-                .map(FieldError::getDefaultMessage)
-                .collect(Collectors.joining("；"));
+        String msg = joinFieldErrors(e.getBindingResult().getFieldErrors());
         log.warn("参数校验失败：{}", msg);
         return Result.fail(ResultCode.PARAM_ERROR, msg.isEmpty() ? ResultCode.PARAM_ERROR.getMessage() : msg);
     }
@@ -55,10 +55,22 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(BindException.class)
     public Result<Void> handleBind(BindException e) {
-        String msg = e.getFieldErrors().stream()
+        String msg = joinFieldErrors(e.getFieldErrors());
+        return Result.fail(ResultCode.PARAM_ERROR, msg.isEmpty() ? ResultCode.PARAM_ERROR.getMessage() : msg);
+    }
+
+    /**
+     * 拼接多条校验错误。
+     * <p>
+     * 必须按字段名排序：FieldErrors 底层是无序集合，不排序时同一次请求
+     * 两次调用可能给出"用户名；密码"和"密码；用户名"两种顺序，
+     * 前端提示文案会莫名跳动，接口测试的断言也不好写。
+     */
+    private String joinFieldErrors(List<FieldError> errors) {
+        return errors.stream()
+                .sorted(Comparator.comparing(FieldError::getField))
                 .map(FieldError::getDefaultMessage)
                 .collect(Collectors.joining("；"));
-        return Result.fail(ResultCode.PARAM_ERROR, msg.isEmpty() ? ResultCode.PARAM_ERROR.getMessage() : msg);
     }
 
     /**
@@ -73,6 +85,7 @@ public class GlobalExceptionHandler {
      * 请求方法不支持，例如用 GET 调 POST 接口。
      */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
     public Result<Void> handleMethod(HttpRequestMethodNotSupportedException e) {
         return Result.fail(ResultCode.METHOD_NOT_ALLOWED, "不支持 " + e.getMethod() + " 请求");
     }
@@ -82,14 +95,19 @@ public class GlobalExceptionHandler {
      * <p>
      * Spring Boot 3.2 中，访问未知路径时抛的是 NoResourceFoundException（静态资源未找到），
      * 不会抛 NoHandlerFoundException。若不单独处理，会落到下面的兜底分支被误判成 500。
+     * <p>
+     * 这里显式声明 HTTP 404：路径写错属于"请求本身无效"，和未登录(401)、无权限(403)同类，
+     * 应当体现在 HTTP 状态码上，否则接口测试工具和网关会把错路径当成成功请求。
      */
     @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
     public Result<Void> handleNoResource(NoResourceFoundException e) {
         log.warn("接口不存在 uri=/{}", e.getResourcePath());
         return Result.fail(ResultCode.NOT_FOUND, "接口不存在：/" + e.getResourcePath());
     }
 
     @ExceptionHandler(NoHandlerFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
     public Result<Void> handleNotFound(NoHandlerFoundException e) {
         return Result.fail(ResultCode.NOT_FOUND, "接口不存在：" + e.getRequestURL());
     }

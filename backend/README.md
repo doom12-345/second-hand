@@ -17,12 +17,13 @@
 | 跨域配置 | 前端 5173 直连后端 8080 不会报跨域错误 |
 | MyBatis-Plus | 分页插件 + 防全表更新插件已配好 |
 | 接口文档 | Knife4j，启动后打开 http://localhost:8080/doc.html |
-| JWT 工具 | 签发与校验已实现（登录接口尚未写，属于认证模块） |
+| JWT 工具 | 签发与校验已实现（HS256，含 alg 降级、篡改、过期防护） |
 | 密码加密 | BCrypt，固定一个 `PasswordEncoder` Bean |
+| **登录与鉴权** | 登录接口、拦截器、角色注解 `@RequireRole` 已就绪，新接口默认就要登录 |
 | 启动自检 | 启动时主动连一次库，把结果打进控制台 |
 | 写法模板 | `entity/UserInfo.java` + `mapper/UserInfoMapper.java` 可照抄 |
 
-**还没有的**（按分工排期推进）：登录注册接口、各业务模块的 Service/Controller、Redis 缓存、接口测试集。
+**还没有的**（按分工排期推进）：注册接口、各业务模块的 Service/Controller、Redis 缓存、接口测试集。
 
 ---
 
@@ -109,14 +110,16 @@ backend/
     ├── java/com/book/resale/
     │   ├── BookResaleApplication.java   启动类
     │   ├── common/     Result 统一返回体 / 业务异常 / 全局异常处理 / 返回码
-    │   ├── config/     MyBatis-Plus、跨域、接口文档、启动自检
-    │   ├── security/   JWT 工具、BCrypt 密码加密器
-    │   ├── controller/ HealthController（接口层，一个业务一个类）
-    │   ├── service/    业务层（待各组补）
+    │   ├── config/     MyBatis-Plus、跨域、接口文档、拦截器注册、启动自检
+    │   ├── security/   JWT 工具、BCrypt、登录拦截器、@RequireRole、UserContext
+    │   ├── controller/ AuthController（登录/当前用户）、HealthController
+    │   ├── service/    业务接口；service/impl/ 下是具体实现
+    │   ├── dto/        接口入参对象（带校验注解，如 LoginDTO）
+    │   ├── vo/         接口出参对象（如 UserVO / LoginVO，不含敏感字段）
     │   ├── mapper/     数据层（继承 BaseMapper 即可）
     │   └── entity/     实体，一个类对应一张表
     └── resources/
-        ├── application.yml          全部配置，改密码只改这里
+        ├── application.yml          全部配置，改密码不要改这里（见第 2 步）
         └── mapper/                  XML 写复杂 SQL 时放这里（暂空）
 ```
 
@@ -176,7 +179,91 @@ java --class-path "<本地仓库>/org/springframework/security/spring-security-c
 
 ---
 
-## 六、常见问题
+## 六、认证与权限（已实现，组员直接用）
+
+### 登录
+
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"buyer01","password":"123456"}'
+```
+
+返回：
+
+```json
+{
+  "code": 200,
+  "message": "登录成功",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIs...",
+    "tokenType": "Bearer",
+    "expiresIn": 86400,
+    "user": { "id": 2, "username": "buyer01", "role": 1, "roleName": "买家" }
+  }
+}
+```
+
+拿到 token 后，**每个请求**都要带上请求头：
+
+```
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+```
+
+### 不用登录的接口（白名单）
+
+只有三个：`/api/auth/login`、`/api/health`、`/api/ping`。
+
+**其余所有 `/api/**` 默认都要登录**——组员新写的接口自动受保护，不需要额外配置。
+要放行新路径就改 `config/WebMvcConfig.java` 的白名单，改之前想清楚：放行 = 免登录。
+
+### 角色限制
+
+接口上贴注解即可，不贴表示"登录就能访问"：
+
+```java
+@RequireRole(3)          // 只有管理员
+@RequireRole({2, 3})     // 卖家或管理员
+```
+
+样例在 `GET /api/auth/admin-check`：用 buyer01 调返回 403，用 admin 调返回 200。
+
+### 取当前登录用户
+
+```java
+Long userId = UserContext.userId();   // 当前用户 ID
+Integer role = UserContext.role();    // 1 买家 2 卖家 3 管理员
+```
+
+⚠️ **注解只管"角色够不够"，管不了"这条数据是不是我的"**。
+卖家查自己的寄售单，SQL 必须带 `seller_id = UserContext.userId()`；
+否则把 URL 里的 id 换一个就能看别人的数据（水平越权）。这是答辩常问的点。
+
+### HTTP 状态码约定（前端按这个写）
+
+| 情况 | HTTP 状态码 | body.code |
+|---|---|---|
+| 成功 | 200 | 200 |
+| 没带 token / token 非法或过期 | **401** | 401 |
+| 角色不够 | **403** | 403 |
+| 路径不存在 | **404** | 404 |
+| 请求方法不对 | **405** | 405 |
+| 参数校验失败 | 200 | 400 |
+| 业务失败（密码错、库存不足…） | 200 | 1001 起 |
+
+前端 axios 拦截器按这个写：非 2xx 或 `code != 200` 都当失败；遇到 401 清掉本地 token 跳登录页。
+
+### 安全上做了什么（答辩可讲）
+
+1. 密码 BCrypt 加密存储，任何接口都不回传；
+2. 账号不存在与密码错误返回**同一句提示**，且都执行一次哈希比对——防的是"响应快 = 账号不存在"这种时序枚举；
+3. token 校验覆盖 alg 降级攻击、签名篡改、过期；
+4. 越权访问记 WARN 日志（含用户名、所需角色、实际角色）；
+5. SQL 日志默认关闭，否则查 `user_info` 会把 BCrypt 密文和身份证号一起打到控制台。
+
+---
+
+## 七、常见问题
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
@@ -186,10 +273,13 @@ java --class-path "<本地仓库>/org/springframework/security/spring-security-c
 | `doc.html` 打不开 | 端口不通或启动失败 | 先看控制台有没有 `Started BookResaleApplication` |
 | Maven 下载依赖很慢 | 首次下载全部依赖 | 工程已配阿里云镜像，首次约 1–3 分钟，属正常 |
 | 8080 起不来但改端口就好 | 同端口被别的服务占着 | 建议全组统一用 8080，改端口会让前端对不上 |
+| 接口返回 401 | 没带 `Authorization` 头，或 token 过期，或漏了 `Bearer ` 前缀 | 先调登录拿新 token |
+| 接口返回 403 | 当前账号角色不够 | 检查接口上的 `@RequireRole` 与登录账号的 role |
+| 想看 SQL 日志 | 默认关了 | 把 `application.yml` 里 `com.book.resale.mapper` 改成 `DEBUG`，**调完改回 INFO**（DEBUG 会打印查询结果，含密码密文） |
 
 ---
 
-## 七、给组员的两条提醒
+## 八、给组员的两条提醒
 
-1. **拉代码后不要改 `application.yml` 提交**。它是共享配置，你的本机密码会覆盖别人的。需要本地差异化就建 `application-local.yml` 并加进 `.gitignore`。
+1. **不要改 `src/main/resources/application.yml`，更不要提交你自己的密码**。数据库密码写在 `backend/application-local.yml`（已被 `.gitignore` 排除），各自维护、互不影响。要加新的公共配置再改 `application.yml`，并先在群里说一声。
 2. **建表和改字段必须先说一声**。表结构是全组共用的契约，一个人改字段，四个模块都要跟着改。

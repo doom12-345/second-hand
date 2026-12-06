@@ -48,8 +48,11 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    # 开发期打印 SQL，上线前改为 NoLoggingImpl
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 用 Slf4j 输出 SQL，好处是能通过 logging.level 统一控制开关。
+    # 注意：MyBatis 在 DEBUG 级别会打印查询结果的每一行（<== Row:），
+    # 查 user_info 时会把 BCrypt 密文、身份证号一起打到控制台。
+    # 因此默认把 mapper 包压到 INFO（见下方 logging 配置），需要调 SQL 时再临时打开。
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   global-config:
     banner: false
     db-config:
@@ -87,6 +90,9 @@ logging:
   level:
     root: INFO
     com.book.resale: DEBUG
+    # SQL 日志开关：调试接口时把下面这行改成 DEBUG 就能看到完整 SQL，
+    # 注意 DEBUG 会连查询结果一起打印（含密码密文），调完务必改回 INFO。
+    com.book.resale.mapper: INFO
     com.zaxxer.hikari.pool.HikariPool: OFF
 
 # ============================================================
