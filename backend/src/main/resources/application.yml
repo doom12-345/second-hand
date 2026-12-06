@@ -35,6 +35,29 @@ spring:
       connection-timeout: 5000
       idle-timeout: 600000
 
+  # ============================================================
+  # Redis 缓存
+  # 用途：首页热门图书列表（book_info.is_hot = 1），见 HomeService
+  #
+  # 超时设成 500ms 是刻意的：Redis 一旦不可用，接口最多被拖慢半秒就回源查库，
+  # 不会出现"缓存挂了，首页转圈十秒"的情况。
+  # 本地开发不需要密码，password 留空即可；换成共享 Redis 时再填。
+  # ============================================================
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 500ms
+      connect-timeout: 500ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+          max-wait: 500ms
+
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8
@@ -99,6 +122,24 @@ logging:
 # 业务自定义配置
 # ============================================================
 app:
+  # ============================================================
+  # 缓存参数（改这里就能调命中率与一致性，不用动代码）
+  # ============================================================
+  cache:
+    # 总开关。false 时所有缓存读写直接跳过，等价于"没有 Redis"，
+    # 用来做对比测试（同一接口开/关缓存的响应时间）。
+    enabled: true
+    hot-book:
+      key: "home:hot-books:v1"
+      limit: 10
+      # 基础过期时间 10 分钟。需求要求命中率 ≥ 80%，热门列表变化慢，
+      # 10 分钟是响应速度与数据新鲜度的平衡点。
+      ttl-seconds: 600
+      # 随机抖动 0~60 秒，避免所有 key 在同一秒集体失效（缓存雪崩）
+      ttl-jitter-seconds: 60
+      # 查不到数据时也缓存一个空列表，60 秒，防止反复刷接口穿透到数据库
+      null-ttl-seconds: 60
+
   jwt:
     # 生产环境必须换成随机长字符串，且不可提交到公开仓库
     secret: book-resale-dev-secret-key-please-change-in-production-2026

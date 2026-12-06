@@ -1,6 +1,7 @@
 package com.book.resale.controller;
 
 import com.book.resale.common.Result;
+import com.book.resale.service.CacheService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,15 +30,18 @@ public class HealthController {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private final DataSource dataSource;
+    private final CacheService cacheService;
     private final String applicationName;
 
     public HealthController(DataSource dataSource,
+                            CacheService cacheService,
                             @Value("${spring.application.name:book-resale}") String applicationName) {
         this.dataSource = dataSource;
+        this.cacheService = cacheService;
         this.applicationName = applicationName;
     }
 
-    @Operation(summary = "健康检查", description = "返回服务状态、当前时间与数据库连接情况")
+    @Operation(summary = "健康检查", description = "返回服务状态、当前时间、数据库与缓存连接情况")
     @GetMapping("/health")
     public Result<Map<String, Object>> health() {
         Map<String, Object> data = new LinkedHashMap<>();
@@ -45,7 +49,28 @@ public class HealthController {
         data.put("status", "UP");
         data.put("serverTime", LocalDateTime.now().format(FORMATTER));
         data.put("database", checkDatabase());
+        data.put("cache", checkCache());
         return Result.ok("服务运行正常", data);
+    }
+
+    /**
+     * 检查 Redis 连通性。
+     * <p>
+     * 这里不返回命中率等业务指标 —— /api/health 是公开接口（白名单），
+     * 把命中率、键数量暴露给任何人都不合适。需要看命中率请用
+     * POST /api/auth/login 拿管理员 token 后访问 /api/home/cache-stats。
+     */
+    private Map<String, Object> checkCache() {
+        Map<String, Object> cache = new LinkedHashMap<>();
+        boolean available = cacheService.isAvailable();
+        cache.put("status", available ? "UP" : "DOWN");
+        if (!available) {
+            // Redis 不可用不影响服务可用性：所有缓存调用都会自动降级为直查数据库
+            cache.put("impact", "无。缓存已降级，接口改为直查数据库，只是响应会慢一些");
+            cache.put("hint", "检查 Redis 是否已启动（redis-cli ping 应返回 PONG）；"
+                    + "Windows 便携版启动方式见 backend/README.md");
+        }
+        return cache;
     }
 
     @Operation(summary = "连通性测试", description = "最小返回，用于确认接口链路与全局返回体是否生效")

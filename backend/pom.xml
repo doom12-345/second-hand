@@ -56,6 +56,18 @@
             <artifactId>spring-security-crypto</artifactId>
         </dependency>
 
+        <!-- 缓存：Redis（默认 Lettuce 客户端） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- Lettuce 连接池依赖：不引这个，spring.data.redis.lettuce.pool 的配置不生效 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-pool2</artifactId>
+        </dependency>
+
         <!-- 接口文档：Knife4j（OpenAPI 3） -->
         <dependency>
             <groupId>com.github.xiaoymin</groupId>

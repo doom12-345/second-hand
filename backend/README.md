@@ -20,10 +20,11 @@
 | JWT 工具 | 签发与校验已实现（HS256，含 alg 降级、篡改、过期防护） |
 | 密码加密 | BCrypt，固定一个 `PasswordEncoder` Bean |
 | **登录与鉴权** | 登录接口、拦截器、角色注解 `@RequireRole` 已就绪，新接口默认就要登录 |
-| 启动自检 | 启动时主动连一次库，把结果打进控制台 |
+| **Redis 缓存** | 首页热门图书走缓存，含穿透/雪崩/击穿防护、命中率统计、Redis 宕机自动降级 |
+| 启动自检 | 启动时主动连一次库和 Redis，把结果打进控制台 |
 | 写法模板 | `entity/UserInfo.java` + `mapper/UserInfoMapper.java` 可照抄 |
 
-**还没有的**（按分工排期推进）：注册接口、各业务模块的 Service/Controller、Redis 缓存、接口测试集。
+**还没有的**（按分工排期推进）：注册接口、各业务模块的 Service/Controller、接口测试集。
 
 ---
 
@@ -85,8 +86,11 @@ mvn spring-boot:run
 ```
 ==================== 启动自检 ====================
 数据库连接成功：jdbc:mysql://localhost:3306/book_resale...
+数据库版本：8.0.xx
 当前库：book_resale
+Redis 连接成功：首页热门图书走缓存
 接口文档：http://localhost:8080/doc.html
+健康检查：http://localhost:8080/api/health
 ================================================
 ```
 
@@ -97,6 +101,46 @@ mvn spring-boot:run
 | http://localhost:8080/doc.html | 接口文档（推荐，可直接调试） |
 | http://localhost:8080/api/health | 健康检查，含数据库状态 |
 | http://localhost:8080/api/ping | 最小连通性测试 |
+
+### 第 4 步：启动 Redis（可选，但答辩建议开）
+
+Redis 目前只服务一个功能：首页热门图书缓存。**不启动也能跑** —— 缓存会自动降级为直查数据库，所有接口都正常，只是看不到命中率，也演示不了缓存效果。
+
+启动自检会明确告诉你状态：
+
+```
+Redis 连接成功：首页热门图书走缓存      ← 正常
+Redis 未连通：缓存已降级，接口自动改为直查数据库   ← 没启动，但系统能用
+```
+
+**Windows 免安装版**（项目开发用的就是这个，12 MB，不用管理员权限）：
+
+1. 下载 https://github.com/tporadowski/redis/releases → 选 `Redis-x64-5.0.14.1.zip`
+2. 解压到任意目录，例如 `D:\tools\redis`
+3. 在该目录打开命令行，执行：
+
+```bat
+redis-server.exe
+```
+
+看到 `Ready to accept connections` 就好了。**这个窗口不要关**，关掉 Redis 就停了。
+
+验证（另开一个窗口）：
+
+```bat
+redis-cli.exe ping
+```
+
+返回 `PONG` 即成功。组员的 Redis 端口默认就是 6379，与本项目配置一致，不需要改配置。
+
+> 如果 Redis 装了密码或改了端口，在 `backend/application-local.yml` 里补一行即可，不要改公共配置：
+> ```yaml
+> spring:
+>   data:
+>     redis:
+>       password: "你的密码"
+>       port: 6379
+> ```
 
 ---
 
@@ -112,10 +156,11 @@ backend/
     │   ├── common/     Result 统一返回体 / 业务异常 / 全局异常处理 / 返回码
     │   ├── config/     MyBatis-Plus、跨域、接口文档、拦截器注册、启动自检
     │   ├── security/   JWT 工具、BCrypt、登录拦截器、@RequireRole、UserContext
-    │   ├── controller/ AuthController（登录/当前用户）、HealthController
+    │   ├── controller/ AuthController（登录/当前用户）、HomeController（热门图书）、HealthController
     │   ├── service/    业务接口；service/impl/ 下是具体实现
+    │   │               CacheService（缓存封装，所有缓存读写都走它）、HomeService（首页）
     │   ├── dto/        接口入参对象（带校验注解，如 LoginDTO）
-    │   ├── vo/         接口出参对象（如 UserVO / LoginVO，不含敏感字段）
+    │   ├── vo/         接口出参对象（如 UserVO / LoginVO / HotBookVO，不含敏感字段）
     │   ├── mapper/     数据层（继承 BaseMapper 即可）
     │   └── entity/     实体，一个类对应一张表
     └── resources/
@@ -263,7 +308,137 @@ Integer role = UserContext.role();    // 1 买家 2 卖家 3 管理员
 
 ---
 
-## 七、常见问题
+## 七、缓存怎么用（Redis）
+
+缓存只做了一件事：**首页热门图书列表**（`book_info.is_hot = 1`）。这一节说明怎么写、什么时候必须清，以及怎么拿命中率。
+
+### 接口与观测
+
+```bash
+# 不需要登录（游客也能看首页）
+curl -i http://localhost:8080/api/home/hot-books
+```
+
+响应头里带着数据来源，这是排查缓存有没有生效最直接的方式：
+
+| 响应头 | 含义 |
+|---|---|
+| `X-Cache: HIT` | 走的缓存，没查数据库 |
+| `X-Cache: MISS` | 查了数据库（包含 Redis 不可用时的降级） |
+| `X-Cache: NULL_HIT` | 命中"空标记"，说明刚查过且确实没数据 |
+| `X-Cost-Ms` | 本次请求耗时（毫秒），可直接对比命中与未命中的差距 |
+
+### 命中率怎么看
+
+```bash
+# 先拿管理员 token
+TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"123456"}' | grep -o '"token":"[^"]*' | cut -d'"' -f4)
+
+# 清缓存 → 清统计 → 连打 10 次 → 看命中率
+curl -s -X POST -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/home/hot-books/refresh
+curl -s -H "Authorization: Bearer $TOKEN" "http://localhost:8080/api/home/cache-stats?reset=true"
+for i in $(seq 1 10); do curl -s -o /dev/null http://localhost:8080/api/home/hot-books; done
+curl -s -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/home/cache-stats
+```
+
+实测结果：`hit=9 miss=1 命中率=90.0%`（第 1 次回源，后 9 次命中）。
+
+### 三个必须知道的概念（答辩考点）
+
+| 问题 | 后果 | 本项目怎么处理 |
+|---|---|---|
+| **穿透** | 查不存在的数据，每次都打到数据库 | 查不到也写一个 `__NULL__` 标记，60 秒后自然消失 |
+| **雪崩** | 大量 key 同一秒过期，数据库瞬间被压垮 | 过期时间 = 600 秒 + 随机 0~60 秒抖动（实测每次写入 TTL 都不同） |
+| **击穿** | 热点 key 刚过期，并发请求同时回源 | 同一个 key 只放一个线程查库，其余等回填后命中（实测 20 并发只有 1 次回源） |
+
+### Redis 挂了会怎样
+
+不会怎样，接口照常返回。分三层保护：
+
+1. 所有缓存调用内部 catch，失败就当"没缓存"，回源查库；
+2. 连接超时设 500ms，不会无限等待；
+3. **熔断**：连不上就 10 秒内不再尝试，由后台线程探测恢复。
+
+实测数据：
+
+| 场景 | 首页耗时 |
+|---|---|
+| 缓存命中 | 1~2 ms |
+| 缓存未命中，查库 | 30~90 ms |
+| Redis 宕机（熔断生效） | 3~7 ms（直接查库） |
+| Redis 刚好宕机那一刻 | 约 1.5 秒（Lettuce 连接重试），之后进入熔断 |
+
+Redis 恢复后**不需要重启应用**，后台线程探测到就自动解除熔断，日志会打印 `Redis 已恢复，缓存解除熔断`。
+
+### ⚠️ 组员必看：哪些写操作必须清缓存
+
+这是并行开发时最容易出的事故——**别人改了图书，首页还是旧的**。
+
+凡是会影响热门列表的写操作，**改完数据库就调一次**：
+
+```java
+homeService.evictHotBooks();
+```
+
+清单（对号入座，你的模块有这些操作就加上）：
+
+| 你的模块 | 必须清缓存的时机 |
+|---|---|
+| 卖家 / 图书 | 图书上架、下架、售出 |
+| 管理员 / 审核 | 审核通过、审核驳回 |
+| 管理员 / 运营 | 设置或取消 `is_hot` 热门标记 |
+| 卖家 / 图书 | 修改售价、封面、书名 |
+| 任意 | 删除图书（逻辑删除） |
+
+> 为什么是"删缓存"而不是"改缓存"：改缓存要先查库拼出完整列表再写回，两步之间若有并发写，写回的可能是旧列表。删掉后由下一次读请求自然回填，简单且不会写错。
+
+### 给自己的模块加缓存（照这个写）
+
+```java
+@Service
+public class XxxService {
+
+    // 1. key 三段式：业务:对象:版本号。版本号在 VO 结构变化时改，避免读到旧格式
+    private static final String KEY = "book:detail:v1";
+    private static final TypeReference<BookDetailVO> TYPE = new TypeReference<>() {};
+
+    private final CacheService cacheService;
+
+    public BookDetailVO getDetail(Long id) {
+        String key = KEY + ":" + id;
+
+        // 2. 查缓存（三态：HIT / NULL_HIT / MISS）
+        CacheService.CacheResult<BookDetailVO> cached = cacheService.get(key, TYPE);
+        if (cached.state() == CacheService.CacheResult.State.HIT) {
+            return cached.value();          // 命中，直接返回
+        }
+        if (cached.state() == CacheService.CacheResult.State.NULL_HIT) {
+            throw new BusinessException(ResultCode.NOT_FOUND, "图书不存在");  // 命中空标记
+        }
+
+        // 3. 未命中 → 查库 → 回填
+        BookDetailVO vo = bookMapper.selectDetail(id);
+        if (vo == null) {
+            cacheService.setNull(key, Duration.ofSeconds(60));   // 防穿透
+            throw new BusinessException(ResultCode.NOT_FOUND, "图书不存在");
+        }
+        cacheService.set(key, vo, Duration.ofSeconds(300));      // 普通数据 5 分钟足够
+        return vo;
+    }
+}
+```
+
+三条规矩：
+
+1. **只用 `CacheService`**，不要自己注入 `RedisTemplate` —— 否则降级、熔断、命中率统计全部失效；
+2. **TTL 必须显式传**，不要写永不过期的缓存；
+3. **key 带版本号**，VO 字段改了就把 `v1` 改成 `v2`，旧的 key 自然过期。
+
+---
+
+## 八、常见问题
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
@@ -276,10 +451,14 @@ Integer role = UserContext.role();    // 1 买家 2 卖家 3 管理员
 | 接口返回 401 | 没带 `Authorization` 头，或 token 过期，或漏了 `Bearer ` 前缀 | 先调登录拿新 token |
 | 接口返回 403 | 当前账号角色不够 | 检查接口上的 `@RequireRole` 与登录账号的 role |
 | 想看 SQL 日志 | 默认关了 | 把 `application.yml` 里 `com.book.resale.mapper` 改成 `DEBUG`，**调完改回 INFO**（DEBUG 会打印查询结果，含密码密文） |
+| 首页接口一直是 `X-Cache: MISS` | Redis 没启动，或已被熔断 | `redis-cli ping` 看是否 `PONG`；测 `/api/health` 看 `cache.status` |
+| 日志刷 `缓存熔断` | Redis 长时间不可用，后台每 10 秒探测一次 | 启动 Redis 即可自动恢复，不用重启应用 |
+| 改了图书但首页还是旧的 | 写操作后没清缓存 | 调 `homeService.evictHotBooks()`，或管理接口 `POST /api/home/hot-books/refresh` |
+| 命中率低于 80% | Redis 刚启动或缓存刚被清空 | 预热几次即可；持续偏低则检查是不是每次请求都走了不同的 key |
 
 ---
 
-## 八、给组员的两条提醒
+## 九、给组员的两条提醒
 
 1. **不要改 `src/main/resources/application.yml`，更不要提交你自己的密码**。数据库密码写在 `backend/application-local.yml`（已被 `.gitignore` 排除），各自维护、互不影响。要加新的公共配置再改 `application.yml`，并先在群里说一声。
-2. **建表和改字段必须先说一声**。表结构是全组共用的契约，一个人改字段，四个模块都要跟着改。
+2. **建表和改字段必须先说一声**。表结构是全组共用的契约，一个人改字段，四个模块都要跟着改。**另外：改了图书相关数据记得清缓存**（见第七节最后一段）。
