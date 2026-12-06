@@ -29,8 +29,15 @@ target/
 logs/
 
 # 本机专属配置（数据库密码绝不提交）
-application-local.yml
-application-local.yaml
+# 用 application-local* 而不是精确文件名，是为了把 .bak / .orig / .old
+# 这类备份文件一起挡住 —— 备份文件里同样有明文密码。
+application-local*
+application-*.local.yml
+local.properties
+*.env
+.env
+.env.*
+!.env.example
 
 # Office 临时文件
 ~$*.docx

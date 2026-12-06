@@ -17,8 +17,9 @@ target/
 logs/
 
 # 本机专属配置（数据库密码不要提交）
-application-local.yml
-application-local.yaml
+# 带 * 是为了同时挡住 .bak / .orig / .old 等备份文件
+application-local*
+application-*.local.yml
 
 # 系统
 .DS_Store
