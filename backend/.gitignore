@@ -1,0 +1,28 @@
+# 编译输出
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# 日志
+*.log
+logs/
+
+# 本机专属配置（数据库密码不要提交）
+application-local.yml
+application-local.yaml
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 依赖下载缓存
+.mvn/wrapper/maven-wrapper.jar

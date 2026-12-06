@@ -1,0 +1,44 @@
+# ============================================================
+# 根目录忽略规则
+# 说明：backend/ 下另有一份 .gitignore，负责 Java/Maven 相关，
+#       两份会同时生效（Git 会读取各级目录的 .gitignore）。
+# ============================================================
+
+# 工作区本地数据（AI 助手维护的记忆、缓存），与项目无关
+.workbuddy/
+
+# 编译产物与依赖缓存
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# 日志（含本地启动验证日志）
+*.log
+logs/
+
+# 本机专属配置（数据库密码绝不提交）
+application-local.yml
+application-local.yaml
+
+# Office 临时文件
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

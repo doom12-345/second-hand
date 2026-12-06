@@ -1,0 +1,95 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: book-resale
+
+  # ============================================================
+  # 本机专属配置：数据库密码等敏感信息放 application-local.yml
+  # 该文件已被 .gitignore 排除，不会提交到仓库。
+  # 组员拉下代码后，自己在 resources 下新建 application-local.yml 填密码即可，
+  # 不需要改本文件 —— 这样可以避免每次 git pull 都产生冲突。
+  # ============================================================
+  config:
+    import: optional:classpath:application-local.yml
+
+  # ============================================================
+  # 数据库连接
+  # 密码优先级：环境变量 DB_PASSWORD > application-local.yml > 下面这个占位符
+  # ============================================================
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/book_resale?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:CHANGE_ME}
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      idle-timeout: 600000
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 开发期打印 SQL，上线前改为 NoLoggingImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.book.resale.entity
+
+# ============================================================
+# 接口文档：启动后访问 http://localhost:8080/doc.html
+# ============================================================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  default-flat-param-object: true
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    swagger-model-name: 数据模型
+
+# ============================================================
+# 日志
+# 数据库连不上时，连接池会自己打印几十行堆栈，把根因淹没。
+# 这里关掉连接池的重复堆栈，改由 StartupChecker 输出一句可读的结论。
+# ============================================================
+logging:
+  level:
+    root: INFO
+    com.book.resale: DEBUG
+    com.zaxxer.hikari.pool.HikariPool: OFF
+
+# ============================================================
+# 业务自定义配置
+# ============================================================
+app:
+  jwt:
+    # 生产环境必须换成随机长字符串，且不可提交到公开仓库
+    secret: book-resale-dev-secret-key-please-change-in-production-2026
+    expire-hours: 24
+    header: Authorization
+    prefix: "Bearer "
