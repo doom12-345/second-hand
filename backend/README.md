@@ -150,6 +150,8 @@ redis-cli.exe ping
 backend/
 ├── pom.xml                          依赖清单
 ├── tools/GenHash.java               生成 BCrypt 密码的工具（重置演示账号密码时用）
+├── http/                            手工接口测试脚本（IDEA 里点一下就能发请求）
+├── src/test/java/com/book/resale/   自动化测试（mvn test 运行）
 └── src/main/
     ├── java/com/book/resale/
     │   ├── BookResaleApplication.java   启动类
@@ -462,3 +464,65 @@ public class XxxService {
 
 1. **不要改 `src/main/resources/application.yml`，更不要提交你自己的密码**。数据库密码写在 `backend/application-local.yml`（已被 `.gitignore` 排除），各自维护、互不影响。要加新的公共配置再改 `application.yml`，并先在群里说一声。
 2. **建表和改字段必须先说一声**。表结构是全组共用的契约，一个人改字段，四个模块都要跟着改。**另外：改了图书相关数据记得清缓存**（见第七节最后一段）。
+
+---
+
+## 十、接口测试
+
+测试分两层：**自动化**（改完代码一条命令验证没改坏）和**手工**（组员调接口、答辩演示）。
+
+### 自动化：`mvn test`
+
+```bash
+cd backend
+mvn test
+```
+
+当前共 **39 个用例**，全部通过：
+
+| 测试类 | 用例数 | 覆盖内容 |
+|---|---|---|
+| `AuthApiTest` | 16 | 登录成功/失败、账号枚举防护、401/403/404/405、参数校验、OPTIONS 预检、白名单 |
+| `HomeApiTest` | 8 | 游客浏览、字段不泄露、首次回源/二次命中、清缓存生效、缓存与查库结果一致、管理接口越权 |
+| `CacheServiceTest` | 8 | 存取往返、列表类型不丢、空标记、TTL 过期、删除、命中率统计 |
+| `JwtUtilTest` | 7 | 签名篡改、过期、alg 降级、伪造 token |
+
+**前置条件**：MySQL 已建库（README 第 1 步）、`application-local.yml` 已填密码（第 2 步）。
+
+**Redis 不是硬性依赖**：没启动 Redis 时，与缓存相关的 8 个用例会显示 **Skipped**（跳过），构建仍然 SUCCESS。不会因为"我没装 Redis"就把测试跑成红色。
+
+> 实测：用 `mvn test -Dspring.data.redis.port=1` 模拟无 Redis，结果 `Tests run: 8, Failures: 0, Skipped: 8`，构建成功。
+
+### 手工：`.http` 文件
+
+`backend/http/` 下三个文件，在 IDEA 里打开后，点每个请求左侧的绿色箭头即可发送：
+
+| 文件 | 用途 |
+|---|---|
+| `00-公共.http` | 健康检查、统一返回体、404/405/参数校验 |
+| `01-认证与权限.http` | 三个角色登录、取当前用户、401/403 场景 |
+| `02-首页缓存.http` | 热门图书、清缓存、命中率统计，含**答辩演示脚本** |
+
+`.http` 文件支持变量串联，例如登录后自动把 token 带到下个请求：
+
+```
+### 1. 登录
+# @name buyerLogin
+POST {{host}}/api/auth/login
+...
+
+### 2. 取当前用户
+GET {{host}}/api/auth/me
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+```
+
+> 注意：`.http` 文件不是代码，不会被编译，也不会影响服务运行。它只是可执行的请求清单，用来代替手工在 Postman 里一个个填参数。
+
+### 什么时候该跑测试
+
+| 时机 | 跑什么 |
+|---|---|
+| 自己模块改完，准备提测 | `mvn test` |
+| 动了公共层（拦截器、异常处理、缓存、返回体） | `mvn test`，必跑 |
+| 每次合并别人代码前 | `mvn test` |
+| 给老师/评委演示前 | `mvn test` + 打开 `.http` 走一遍 |

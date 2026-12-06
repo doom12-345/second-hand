@@ -1,0 +1,85 @@
+### ============================================================
+### 02 首页热门图书与缓存
+### 重点看响应头：
+###   X-Cache:    HIT（走缓存） / MISS（查了数据库） / NULL_HIT（命中空标记）
+###   X-Cost-Ms:  本次请求耗时（毫秒）
+### 先点第 1 次，再点第 2 次，就能看到 MISS → HIT 的变化
+### ============================================================
+
+@host = http://localhost:8080
+
+
+### 1. 管理员登录（后面清缓存、看统计要用）
+# @name adminLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+
+### 1b. 买家登录（用于验证越权）
+# @name buyerLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "buyer01",
+  "password": "123456"
+}
+
+
+### 2. 游客看热门图书（不需要登录）
+# 期望：code=200，data 是 5 条左右的图书数组
+# 响应头 X-Cache 第一次通常是 MISS（查库），再次点就是 HIT（缓存）
+GET {{host}}/api/home/hot-books
+
+
+### 3. 再点一次，看缓存是否命中
+# 期望：X-Cache: HIT，X-Cost-Ms 明显小于上一条
+GET {{host}}/api/home/hot-books
+
+
+### 4. 清空热门图书缓存（仅管理员）
+# 期望：code=200
+# 执行完立刻回到第 2 条再点，X-Cache 会变回 MISS
+POST {{host}}/api/home/hot-books/refresh
+Authorization: Bearer {{adminLogin.response.body.$.data.token}}
+
+
+### 5. 清空并重置命中率统计（仅管理员）
+# 重置后连点第 2 条 10 次，再回来看第 6 条，命中率应为 90%
+GET {{host}}/api/home/cache-stats?reset=true
+Authorization: Bearer {{adminLogin.response.body.$.data.token}}
+
+
+### 6. 查看命中率统计（仅管理员）
+# 期望字段：enabled / available / hit / miss / total / hitRate / redisErrors / circuitOpen
+# 演示流程：先执行 5，再连点 2 共 10 次，最后执行本请求 → hitRate 应约为 90.0%
+GET {{host}}/api/home/cache-stats
+Authorization: Bearer {{adminLogin.response.body.$.data.token}}
+
+
+### 7. 买家访问缓存统计 → HTTP 403
+# 期望：403。若返回 200，说明拦截器白名单写成了 /api/home/**（放得过宽）
+GET {{host}}/api/home/cache-stats
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+
+
+### 8. 未登录访问缓存统计 → HTTP 401
+# 期望：401（管理接口不能被白名单放行）
+GET {{host}}/api/home/cache-stats
+
+
+### ============================================================
+### 答辩现场演示脚本（建议按这个顺序）
+###   1) 打开 doc.html 展示接口文档
+###   2) 执行 2 → 看 X-Cache: MISS，耗时几十毫秒
+###   3) 执行 3 → 看 X-Cache: HIT，耗时 1~2 毫秒
+###   4) 执行 5（清统计）→ 连点 3 共 10 次 → 执行 6，展示命中率 90%
+###   5) 直接改数据库把某本书 is_hot 置 1 → 执行 4 清缓存 → 执行 2 看列表变化
+###   6) 关掉 Redis 窗口 → 执行 2，接口照常返回（降级生效），health 里 cache=DOWN
+### 这一套跑完，缓存的"有用"和"挂了也不影响"都演示到了
+### ============================================================

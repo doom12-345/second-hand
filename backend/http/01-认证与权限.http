@@ -1,0 +1,120 @@
+### ============================================================
+### 01 登录与权限
+### 演示账号（密码统一 123456，见 03-数据库/init.sql）：
+###   buyer01  买家
+###   seller01 卖家
+###   admin    管理员
+### ============================================================
+
+@host = http://localhost:8080
+
+
+### 1. 登录：买家
+# @name buyerLogin
+# 期望：code=200，data.token 是一长串，data.user 里没有 password 字段
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "buyer01",
+  "password": "123456"
+}
+
+
+### 2. 登录：卖家
+# @name sellerLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "seller01",
+  "password": "123456"
+}
+
+
+### 3. 登录：管理员
+# @name adminLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+
+### 4. 密码错误
+# 期望：code=1001，message=「账号或密码错误」
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "buyer01",
+  "password": "wrong-password"
+}
+
+
+### 5. 账号不存在
+# 期望：code=1001，message 与上一条一字不差
+# 这一条是关键：提示不同就等于告诉攻击者"这个账号存在"
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "no_such_user",
+  "password": "wrong-password"
+}
+
+
+### 6. 取当前登录用户（带 token）
+# 期望：code=200，data.username=buyer01
+GET {{host}}/api/auth/me
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+
+
+### 7. 不带 token → HTTP 401
+# 期望：HTTP 状态码 401
+GET {{host}}/api/auth/me
+
+
+### 8. token 少了 Bearer 前缀 → HTTP 401
+# 期望：401
+GET {{host}}/api/auth/me
+Authorization: {{buyerLogin.response.body.$.data.token}}
+
+
+### 9. 篡改 token（在真实 token 末尾追加字符）→ HTTP 401
+# 期望：401，不是 500。说明后端真的在验签，而不只是检查格式
+GET {{host}}/api/auth/me
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}tampered
+
+
+### 10. 买家访问管理员接口 → HTTP 403
+# 期望：403（越权用 403，不是 401；401 是"你没登录"，403 是"你登录了但没权限"）
+GET {{host}}/api/auth/admin-check
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+
+
+### 11. 卖家访问管理员接口 → HTTP 403
+GET {{host}}/api/auth/admin-check
+Authorization: Bearer {{sellerLogin.response.body.$.data.token}}
+
+
+### 12. 管理员访问管理员接口 → 200
+# 期望：code=200
+GET {{host}}/api/auth/admin-check
+Authorization: Bearer {{adminLogin.response.body.$.data.token}}
+
+
+### 13. 退出登录
+# 期望：code=200
+POST {{host}}/api/auth/logout
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+
+
+### ============================================================
+### 注意事项
+### 1. 请求 6 以后依赖 request 1 的结果，请先点 1（IDEA 会自动记录响应）
+### 2. 同一文件内可以引用前面请求的响应，格式见上面第 6 条
+### 3. 想重置演示账号密码：见 backend/README.md 的「五、演示账号」
+### ============================================================
