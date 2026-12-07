@@ -151,24 +151,34 @@ backend/
 ├── pom.xml                          依赖清单
 ├── tools/GenHash.java               生成 BCrypt 密码的工具（重置演示账号密码时用）
 ├── http/                            手工接口测试脚本（IDEA 里点一下就能发请求）
+├── docs/接口路径约定_胡欣怡.md       51 个接口的路径/方法/权限/负责人，新增接口先在这里加一行
+├── 骨架模板/                        四个业务模块的 Controller 骨架，组员复制后填充（不参与编译）
 ├── src/test/java/com/book/resale/   自动化测试（mvn test 运行）
 └── src/main/
     ├── java/com/book/resale/
-    │   ├── BookResaleApplication.java   启动类
-    │   ├── common/     Result 统一返回体 / 业务异常 / 全局异常处理 / 返回码
-    │   ├── config/     MyBatis-Plus、跨域、接口文档、拦截器注册、启动自检
-    │   ├── security/   JWT 工具、BCrypt、登录拦截器、@RequireRole、UserContext
-    │   ├── controller/ AuthController（登录/当前用户）、HomeController（热门图书）、HealthController
-    │   ├── service/    业务接口；service/impl/ 下是具体实现
-    │   │               CacheService（缓存封装，所有缓存读写都走它）、HomeService（首页）
-    │   ├── dto/        接口入参对象（带校验注解，如 LoginDTO）
-    │   ├── vo/         接口出参对象（如 UserVO / LoginVO / HotBookVO，不含敏感字段）
-    │   ├── mapper/     数据层（继承 BaseMapper 即可）
-    │   └── entity/     实体，一个类对应一张表
+    │   ├── BookResaleApplication_胡欣怡.java   启动类
+    │   ├── common/      Result_胡欣怡 统一返回体 / PageResult_胡欣怡 分页返回体 /
+    │   │                PageQuery_胡欣怡 分页入参 / 业务异常 / 全局异常处理 / 返回码
+    │   ├── config/      MyBatis-Plus、跨域、接口文档、拦截器注册、启动自检
+    │   ├── security/    JWT 工具、BCrypt、登录拦截器、@RequireRole、UserContext
+    │   ├── controller/  AuthController_胡欣怡（登录/当前用户）、
+    │   │                HomeController_胡欣怡（热门图书）、HealthController_胡欣怡
+    │   ├── service/     业务接口；service/impl/ 下是具体实现
+    │   │                CacheService_胡欣怡（缓存封装，所有缓存读写都走它）、HomeService_胡欣怡（首页）
+    │   ├── dto/         接口入参对象（带校验注解，如 LoginDTO_胡欣怡）
+    │   ├── vo/          接口出参对象（如 UserVO_胡欣怡，不含敏感字段）
+    │   ├── mapper/      17 张表各一个 Mapper，均继承 BaseMapper
+    │   └── entity/      17 张表各一个实体，字段与 init_胡欣怡.sql 一一对应
     └── resources/
         ├── application.yml          全部配置，改密码不要改这里（见第 2 步）
         └── mapper/                  XML 写复杂 SQL 时放这里（暂空）
 ```
+
+> **⚠️ 命名规范（会影响你写的每一行代码）**
+> 按作业要求，源代码文件名后缀补负责人姓名，Java 类名必须与文件名一致，所以**类名也带后缀**。
+> 你调用这些公共类时也要带：
+> `Result_胡欣怡.ok(...)`、`PageResult_胡欣怡.of(...)`、`UserContext_胡欣怡.userId()`、`@RequireRole_胡欣怡(3)`。
+> 写成 `Result.ok(...)` 会编译不过。
 
 分层约定：`controller` 只做参数接收与返回，`service` 写业务判断，`mapper` 只碰数据库。**不允许 controller 直接调 mapper**，否则联调期改字段会牵连两层。
 
@@ -176,32 +186,44 @@ backend/
 
 ## 四、写第一个接口照着这个来
 
+最省事的方式：直接复制 `backend/骨架模板/` 里你那个模块的 Controller，
+路径和方法名已经按《接口路径约定》定好了，你只填业务实现。
+骨架怎么用、Service 层怎么写、四条必须遵守的约定，见 `backend/骨架模板/README_胡欣怡.md`。
+
+如果你要从零写一个，最小可用形状是这样：
+
 ```java
-@Tag(name = "01 图书")
+@Tag(name = "卖家寄售")
 @RestController
-@RequestMapping("/api/books")
-public class BookController {
+@RequestMapping("/api/seller")
+public class SellerController_夏雅茹 {
 
-    private final BookService bookService;
+    private final ConsignmentService_夏雅茹 consignmentService;
 
-    public BookController(BookService bookService) {
-        this.bookService = bookService;
+    public SellerController_夏雅茹(ConsignmentService_夏雅茹 consignmentService) {
+        this.consignmentService = consignmentService;
     }
 
-    @Operation(summary = "分页查询图书")
-    @GetMapping
-    public Result<Page<BookVO>> page(@RequestParam(defaultValue = "1") long pageNo,
-                                     @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.ok(bookService.page(pageNo, pageSize));
+    @Operation(summary = "我的寄售单分页列表")
+    @GetMapping("/consignments")
+    public Result_胡欣怡<PageResult_胡欣怡<ConsignmentVO_夏雅茹>> page(
+            @Valid PageQuery_胡欣怡 query,
+            @RequestParam(required = false) Integer status) {
+        return Result_胡欣怡.ok(
+                consignmentService.pageMine(UserContext_胡欣怡.userId(), query, status));
     }
 }
 ```
 
-三条必须遵守的约定：
+四条必须遵守的约定：
 
-1. **返回值一律用 `Result` 包一层**，不要直接返回实体或 List。
-2. **实体不要直接返给前端**，转成 `VO`。`UserInfo.password` 已加 `@JsonIgnore` 兜底，但不要把兜底当规范。
-3. **删除用软删除**。实体里 `is_deleted` 已加 `@TableLogic`，调 `removeById` 会自动变成 update，不要手写 delete 语句。
+1. **返回值一律用 `Result_胡欣怡` 包一层**，不要直接返回实体或 List。
+2. **实体不要直接返给前端**，转成 `VO`。`UserInfo_胡欣怡.password` 已加 `@JsonIgnore` 兜底，但不要把兜底当规范。
+3. **删除用软删除**。实体里 `is_deleted` 已加 `@TableLogic`，
+   Mapper 调 `deleteById(id)` 会自动变成 `UPDATE ... SET is_deleted = 1`，不要手写 delete 语句。
+   注意：只有继承 `BaseMapper` 的方法有这个保护，**手写 `@Select`/XML 的 SQL 必须自己带 `is_deleted = 0`**。
+4. **分页统一用 `PageQuery_胡欣怡` + `PageResult_胡欣怡`**，不要自己定义 `pageNo`/`pageSize` 字段名，
+   否则前端要为每个接口记一套参数名。
 
 ---
 
@@ -259,14 +281,35 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 
 ### 不用登录的接口（白名单）
 
-只有三个：`/api/auth/login`、`/api/health`、`/api/ping`。
+| 白名单 | 说明 |
+|---|---|
+| `/api/auth/login` | 登录接口本身 |
+| `/api/health`、`/api/ping` | 健康检查 |
+| `/api/home/hot-books` | 首页热门图书，游客要能看（精确路径，不是 `/api/home/**`） |
+| `/api/public/**` | **唯一整段放行的前缀**，只放"游客可读的只读数据" |
 
 **其余所有 `/api/**` 默认都要登录**——组员新写的接口自动受保护，不需要额外配置。
-要放行新路径就改 `config/WebMvcConfig.java` 的白名单，改之前想清楚：放行 = 免登录。
+
+需要游客访问的新接口，**放到 `/api/public/` 下面**，不用改拦截器配置。
+`/api/public/` 是唯一的公开前缀，**管理类接口一律不许挂到这里**——挂上去等于对所有游客敞开。
 
 ### 角色限制
 
-接口上贴注解即可，不贴表示"登录就能访问"：
+两条规则**同时**生效：
+
+**① 路径前缀规则（自动生效，不用写注解）**
+
+| 前缀 | 允许的角色 |
+|---|---|
+| `/api/admin/` | 仅 3 管理员 |
+| `/api/seller/` | 2 卖家、3 管理员 |
+| `/api/buyer/` | 1/2/3 任一登录用户 |
+| 其他前缀 | 登录即可，不限角色 |
+
+这条兜底是为了防"忘写注解"：5 个人并行开发，漏一个注解管理接口就对所有人敞开，而且不报错。
+实现在 `security/AuthInterceptor.java` 的 `PATH_ROLES`，测试在 `PathRoleRuleTest_胡欣怡`。
+
+**② 注解（需要更严时用）**
 
 ```java
 @RequireRole(3)          // 只有管理员
@@ -274,6 +317,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 ```
 
 样例在 `GET /api/auth/admin-check`：用 buyer01 调返回 403，用 admin 调返回 200。
+
+⚠️ 给整个 Controller 类加 `@RequireRole(2)` 要谨慎：`/api/seller/**` 已允许管理员进入（代操作），
+类上再加 `(2)` 会把管理员挡在外面。前缀规则够用时就不必加注解。
 
 ### 取当前登录用户
 
