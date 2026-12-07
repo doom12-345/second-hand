@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -99,7 +100,7 @@ public class CacheService_胡欣怡 {
             });
 
     public CacheService_胡欣怡(StringRedisTemplate redis,
-                        ObjectMapper objectMapper,
+                        @Qualifier("plainObjectMapper") ObjectMapper objectMapper,
                         @Value("${app.cache.enabled:true}") boolean enabled) {
         this.redis = redis;
         this.objectMapper = objectMapper;

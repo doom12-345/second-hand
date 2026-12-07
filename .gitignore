@@ -49,3 +49,11 @@ local.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# HTTPS 证书与私钥（见 application.yml 的 server.ssl 说明）
+# .p12/.jks 里含私钥，提交到公开仓库等于把服务器身份交出去
+*.p12
+*.jks
+*.pem
+*.key
+keystore*

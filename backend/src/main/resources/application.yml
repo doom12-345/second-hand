@@ -1,6 +1,34 @@
 server:
   port: 8080
 
+  # ============================================================
+  # HTTPS 开关（需求 6.2 的安全要求之一）
+  #
+  # 默认关闭，本地跑 http://localhost:8080 即可。
+  # 不开的原因很实际：自签证书会让 5 个人的浏览器全部弹"不安全"警告，
+  # 已有的 .http 脚本、接口文档页、前端代理地址都得改成 https，
+  # 对课程演示没有收益，只增加联调成本。
+  #
+  # 真要开启时（部署到服务器 / 交给老师验收生产配置）：
+  #   1. 生成证书：
+  #      keytool -genkeypair -alias bookresale -keyalg RSA -keysize 2048 \
+  #              -storetype PKCS12 -keystore keystore.p12 -validity 3650 \
+  #              -dname "CN=localhost" -storepass 你的密码
+  #   2. 把 keystore.p12 放到 backend/ 目录（不要提交到仓库，加进 .gitignore）
+  #   3. 把下面 enabled 改成 true，并填好 key-store 与 password
+  #   4. 把 server.port 改成 8443
+  # 注意：keystore.p12 与它的密码属于机密，处理方式参照数据库密码（见第 2 步）。
+  # ============================================================
+  ssl:
+    enabled: false
+    # key-store: file:./keystore.p12
+    # key-store-type: PKCS12
+    # key-store-password: ${SSL_KEYSTORE_PASSWORD:}
+
+  # 部署在 Nginx / 网关之后时，让后端能读到真实的协议与客户端 IP，
+  # 否则取到的永远是 http://127.0.0.1，审计日志里的登录 IP 全是错的。
+  forward-headers-strategy: native
+
 spring:
   application:
     name: book-resale
@@ -123,6 +151,30 @@ logging:
 # ============================================================
 app:
   # ============================================================
+  # 数据加密（身份证号、银行账号）
+  # ============================================================
+  security:
+    # AES/GCM 密钥口令，任意字符串，内部用 SHA-256 派生成 256 位密钥。
+    #
+    # 三个必须遵守的点：
+    # 1. 全组必须用同一个值。密钥一旦不同，A 写进去的密文 B 解不开，
+    #    表现为"用户详情一打开就报解密失败"。
+    # 2. 上线前必须换掉这里的默认值，并改从环境变量 DATA_KEY 注入，
+    #    不要留在代码仓库里。
+    # 3. 换了密钥，init_胡欣怡.sql 里预置的那几条密文就全废了，
+    #    必须重新生成（脚本里第 3 节有说明）。
+    data-key: ${DATA_KEY:book-resale-dev-data-key-change-in-production-2026}
+
+  # ============================================================
+  # 跨域白名单（见 CorsConfig_胡欣怡）
+  # ============================================================
+  cors:
+    # 只有这里列出的来源允许跨域调用接口（逗号分隔）。
+    # 不要改成 *：那等于允许任何网站借用用户身份调我们的接口。
+    # 组员前端换端口时，在这里加一行即可，不用改代码。
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://localhost:8080
+
+  # ============================================================
   # 缓存参数（改这里就能调命中率与一致性，不用动代码）
   # ============================================================
   cache:
@@ -141,8 +193,10 @@ app:
       null-ttl-seconds: 60
 
   jwt:
-    # 生产环境必须换成随机长字符串，且不可提交到公开仓库
-    secret: book-resale-dev-secret-key-please-change-in-production-2026
+    # 签名密钥。生产环境必须换成随机长字符串（至少 32 字节），
+    # 并通过环境变量 JWT_SECRET 注入，不要留在仓库里。
+    # 换了密钥等于让所有人重新登录一次，属于正常现象。
+    secret: ${JWT_SECRET:book-resale-dev-secret-key-please-change-in-production-2026}
     expire-hours: 24
     header: Authorization
     prefix: "Bearer "

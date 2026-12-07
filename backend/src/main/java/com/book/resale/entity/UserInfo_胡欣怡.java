@@ -1,9 +1,11 @@
 package com.book.resale.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.book.resale.security.SensitiveTypeHandler_胡欣怡;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDateTime;
@@ -18,7 +20,7 @@ import java.time.LocalDateTime;
  * <p>
  * 重要：实体不要直接作为接口返回值，返回前转成 VO，否则 password 等敏感字段会泄露。
  */
-@TableName("user_info")
+@TableName(value = "user_info", autoResultMap = true)
 public class UserInfo_胡欣怡 {
 
     @TableId(type = IdType.AUTO)
@@ -47,8 +49,15 @@ public class UserInfo_胡欣怡 {
 
     private String realName;
 
-    /** 身份证号，加密存储，不返回前端 */
+    /**
+     * 身份证号：库里存 AES 密文，读出来自动解密，接口不返回。
+     * <p>
+     * autoResultMap = true 是必须的（见类上的 @TableName）：
+     * 少了它，MyBatis-Plus 查询会走自动映射，绕开本字段的 typeHandler，
+     * 表现为"库里是密文、Service 里拿到的还是密文"，而且不报错，极难排查。
+     */
     @JsonIgnore
+    @TableField(typeHandler = SensitiveTypeHandler_胡欣怡.class)
     private String idCardNo;
 
     private String school;

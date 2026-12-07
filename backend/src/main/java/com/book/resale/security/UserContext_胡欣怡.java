@@ -1,5 +1,8 @@
 package com.book.resale.security;
 
+import com.book.resale.common.BusinessException_胡欣怡;
+import com.book.resale.common.ResultCode_胡欣怡;
+
 /**
  * 当前登录用户上下文。
  * <p>
@@ -40,6 +43,61 @@ public final class UserContext_胡欣怡 {
 
     public static void clear() {
         HOLDER.remove();
+    }
+
+    // ==================== 数据归属校验 ====================
+    //
+    // 前面 @RequireRole_胡欣怡 和前拦截器里的 URL 前缀规则，解决的是「角色对不对」：
+    // 卖家能不能调卖家接口。但还有一种越权它挡不住——「卖家 A 拿着自己的合法 token，
+    // 去改卖家 B 的寄售单」。两者角色相同、路径合法，角色校验全过，数据却串了。
+    // 这就是横向越权（IDOR），是电商类系统最常见的漏洞，也是答辩时最容易被追问的点。
+    //
+    // 所以业务里凡是「按 id 改/删一条属于自己的数据」，都必须先调下面两个方法之一。
+    // 校验拿的是 token 里的 userId 和数据库里查出来的 ownerId 对比，
+    // 前端传什么 id 都不影响判断。
+
+    /**
+     * 要求当前登录人就是这条数据的归属人，管理员也不例外。
+     * <p>
+     * 适用：买家改自己的收货地址、卖家改自己的收款账户 —— 这类操作没有"代办"的业务语义，
+     * 管理员也不该替用户改。
+     */
+    public static void requireSelf(Long ownerId) {
+        CurrentUser user = requireLogin();
+        if (ownerId == null || !ownerId.equals(user.userId())) {
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "只能操作自己的数据");
+        }
+    }
+
+    /**
+     * 要求当前登录人是归属人，或者管理员。
+     * <p>
+     * 适用：寄售单、订单这类需要客服/运营介入的业务。管理员放行是业务需要，
+     * 但要配合审计日志记录"谁代谁操作的"，否则管理员账号就是一个无限权限的黑洞。
+     */
+    public static void requireSelfOrAdmin(Long ownerId) {
+        CurrentUser user = requireLogin();
+        if (user.isAdmin()) {
+            return;
+        }
+        if (ownerId == null || !ownerId.equals(user.userId())) {
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "只能操作自己的数据");
+        }
+    }
+
+    /**
+     * 要求已登录。
+     * <p>
+     * 正常情况下能进到 Controller 就说明拦截器已经放行了，这里属于兜底：
+     * 万一组员把接口挂到了白名单路径下（例如误挂到 /api/public/），
+     * 这里还能挡住，而不是拿一个 null 的 userId 去查库。
+     */
+    public static CurrentUser requireLogin() {
+        CurrentUser user = HOLDER.get();
+        if (user == null) {
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.UNAUTHORIZED);
+        }
+        return user;
     }
 
     /**

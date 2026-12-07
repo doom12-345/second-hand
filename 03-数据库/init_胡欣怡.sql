@@ -45,7 +45,7 @@ CREATE TABLE `user_info`
     `gender`          TINYINT      NOT NULL DEFAULT 0 COMMENT '0 未知 1 男 2 女',
     `role`            TINYINT      NOT NULL DEFAULT 1 COMMENT '1 买家 2 卖家 3 管理员',
     `real_name`       VARCHAR(50)           DEFAULT NULL COMMENT '真实姓名，用于寄售实名',
-    `id_card_no`      VARCHAR(64)           DEFAULT NULL COMMENT '身份证号，加密存储',
+    `id_card_no`      VARCHAR(128)          DEFAULT NULL COMMENT '身份证号，AES 加密存储（18 位明文加密后约 69 字符，故不能是 64）',
     `school`          VARCHAR(100)          DEFAULT NULL COMMENT '所在学校',
     `status`          TINYINT      NOT NULL DEFAULT 1 COMMENT '1 正常 0 禁用 2 待审核',
     `last_login_time` DATETIME              DEFAULT NULL COMMENT '最后登录时间',
@@ -542,6 +542,14 @@ VALUES (1, 'admin', '$2a$10$Oi08yv0tpnLJa70KlcsNmOKNMEEx9CGoFwgKF8aBei9W6c30U6kA
        (5, 'seller02', '$2a$10$d25I2kvbzgQMplFcW.N.m.6C5qXS0B2BPyhUXWAJuBJFvyq2RCjfC', '许清和', NULL, '13800000005', 'seller02@163.com', 2, 2, '许清和',
         '师范大学', 1);
 
+-- ---------- 1.1 卖家实名信息（身份证号，同样以密文存储） ----------
+-- 单独用 UPDATE 补写，而不是塞进上面的 INSERT：不打乱原有列顺序，改错的概率更低。
+-- 原文分别为 320102199001011234（陈书山）、330106199508152028（许清和），均为演示假号。
+-- 为什么要给演示数据也加密：老师若直接查库，看到 id_card_no 是 AES1: 开头才算真的加密；
+-- 如果这里留明文，会出现"代码加密了、演示数据没加密"的不一致。
+UPDATE `user_info` SET `id_card_no` = 'AES1:3hu9KnpRLTaHafCTR0TXcz83xZuVDZhrO/6d17gghxpk30Q0Qf/ubrs7+t1XUQ==' WHERE `id` = 4;
+UPDATE `user_info` SET `id_card_no` = 'AES1:ceNsFNsXPveb9NPGb+e0hr97tqyfcO0fbSZjpisKUrt8vu/oXTwrh2i0hoIuug==' WHERE `id` = 5;
+
 -- ---------- 2 收货地址（5 条，买家 2、3 各 2 条，卖家 4 一条用于退货） ----------
 INSERT INTO `user_address` (`id`, `user_id`, `receiver_name`, `receiver_phone`, `province`, `city`, `district`,
                             `detail_address`, `postal_code`, `tag`, `is_default`)
@@ -554,13 +562,18 @@ VALUES (1, 2, '林小满', '13800000002', '江苏省', '南京市', '鼓楼区',
         1);
 
 -- ---------- 3 卖家收款账户（5 条） ----------
+-- 账号列存的是 AES/GCM 密文，不是原文 —— 这是需求 6.2「银行账号加密存储」的落地结果。
+-- 每行末尾注释里标了原文，只为方便对照阅读；密文只能由后端用同一把密钥解开
+-- （application.yml -> app.security.data-key）。换密钥后这些值会全部失效，需要重新生成。
+-- 演示时可以对本表做一次 SELECT，能看到 account_no 是 AES1: 开头的一串，而不是明文账号。
+-- 明文写作 6222021234567890123 这样的假号，不是真实卡号。
 INSERT INTO `seller_bank_account` (`id`, `user_id`, `account_type`, `account_name`, `account_no`, `bank_name`,
                                    `branch_name`, `is_default`, `verify_status`)
-VALUES (1, 4, 1, '陈书山', '6222****0123', '中国工商银行', '南京汉中路支行', 1, 1),
-       (2, 4, 2, '陈书山', 'chenss@alipay.com', NULL, NULL, 0, 1),
-       (3, 5, 1, '许清和', '6217****8890', '中国建设银行', '杭州文三路支行', 1, 1),
-       (4, 5, 3, '许清和', 'wx_xuqinghe', NULL, NULL, 0, 0),
-       (5, 5, 2, '许清和', 'xuqh@alipay.com', NULL, NULL, 0, 2);
+VALUES (1, 4, 1, '陈书山', 'AES1:WnICovkmsPAYQ77p6BxEZupoWs3MrFFaSirjMWNcBCSi09k+5HzY2jlm0sMQqI8=', '中国工商银行', '南京汉中路支行', 1, 1),  -- 原文 6222021234567890123
+       (2, 4, 2, '陈书山', 'AES1:5s9+xHHcGbAl0julePG8ZzCQumsw3ThYZOQFMR2fVCqOtZihOHk1knAxOlMG', NULL, NULL, 0, 1),  -- 原文 chenss@alipay.com
+       (3, 5, 1, '许清和', 'AES1:DPeXLVi+IdH3ZJFfJsdY8IO/6gN0BChaa4+Bv/OXKrpgajBflJDV4RKNAgQ=', '中国建设银行', '杭州文三路支行', 1, 1),  -- 原文 6217001234567889
+       (4, 5, 3, '许清和', 'AES1:/eH+m1OJ+yul/B9/tv9+JQFo6DSxK+G5qDTJsYT8aAkw/YyIMX7O', NULL, NULL, 0, 0),  -- 原文 wx_xuqinghe
+       (5, 5, 2, '许清和', 'AES1:7K2TEaAjPcPqMdowHwW6A2Hu0nrYJDyXFfykbCwa0DIYnwkV7zLvGSIXjA==', NULL, NULL, 0, 2);  -- 原文 xuqh@alipay.com
 
 -- ---------- 4 图书分类（10 条：4 个一级 + 6 个二级） ----------
 INSERT INTO `book_category` (`id`, `parent_id`, `name`, `level`, `sort`, `icon_url`, `status`)

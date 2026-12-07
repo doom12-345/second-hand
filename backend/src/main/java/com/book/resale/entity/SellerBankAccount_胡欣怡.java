@@ -1,9 +1,11 @@
 package com.book.resale.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.book.resale.security.SensitiveTypeHandler_胡欣怡;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDateTime;
@@ -17,7 +19,7 @@ import java.time.LocalDateTime;
  * is_deleted 带 @TableLogic：BaseMapper 的查询自动排除已删数据，删除会变成 update。
  * 手写 SQL（@Select 或 XML）不受此保护，必须自己写 is_deleted = 0 条件。
  */
-@TableName("seller_bank_account")
+@TableName(value = "seller_bank_account", autoResultMap = true)
 public class SellerBankAccount_胡欣怡 {
 
     /** 主键 */
@@ -33,8 +35,12 @@ public class SellerBankAccount_胡欣怡 {
     /** 开户人姓名，须与实名一致 */
     private String accountName;
 
-    /** 账号，加密存储 */
+    /**
+     * 收款账号：库里存 AES 密文，读出来自动解密，接口不返回。
+     * 需要给卖家展示时用 MaskUtil_胡欣怡.maskBankAccount()，只给尾号。
+     */
     @JsonIgnore
+    @TableField(typeHandler = SensitiveTypeHandler_胡欣怡.class)
     private String accountNo;
 
     /** 开户银行（可空） */
