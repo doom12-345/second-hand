@@ -1,5 +1,7 @@
 package com.book.resale.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.book.resale.entity.BookInfo_胡欣怡;
 import com.book.resale.vo.HotBookVO_胡欣怡;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -8,16 +10,15 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 /**
- * 图书数据访问接口。
+ * 图书数据访问接口，对应 book_info 表。
  * <p>
- * 现阶段只有首页热门列表一个查询，所以没有继承 BaseMapper（BookInfo 实体由卖家图书模块补，
- * 那时再改成 {@code extends BaseMapper<BookInfo>}）。
+ * 单表增删改查走 BaseMapper；首页热门列表需要联查分类名，用手写 @Select 补一个方法。
  * <p>
  * <b>注意</b>：MyBatis-Plus 的逻辑删除（is_deleted = 0）只对 BaseMapper 自带方法生效，
  * 手写 SQL 必须自己带上删除条件，否则会把已删除的书查出来。下面这条 SQL 已显式处理。
  */
 @Mapper
-public interface BookInfoMapper_胡欣怡 {
+public interface BookInfoMapper_胡欣怡 extends BaseMapper<BookInfo_胡欣怡> {
 
     /**
      * 查询热门图书（买家可见：审核通过 + 在售 + 未删除），按浏览量倒序。
