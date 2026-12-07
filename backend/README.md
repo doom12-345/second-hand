@@ -33,10 +33,10 @@
 ### 第 1 步：建库建表
 
 ```bash
-mysql -u root -p < 03-数据库/init.sql
+mysql -u root -p < 03-数据库/init_胡欣怡.sql
 ```
 
-或者用 Navicat / DBeaver 打开 `03-数据库/init.sql` 全选执行。
+或者用 Navicat / DBeaver 打开 `03-数据库/init_胡欣怡.sql` 全选执行。
 
 执行完检查一下：
 
@@ -207,7 +207,7 @@ public class BookController {
 
 ## 五、演示账号
 
-执行 `init.sql` 后自动生成，初始密码全部为 `123456`：
+执行 `init_胡欣怡.sql` 后自动生成，初始密码全部为 `123456`：
 
 | 账号 | 角色 | 手机号 |
 |---|---|---|
@@ -445,7 +445,7 @@ public class XxxService {
 | 现象 | 原因 | 处理 |
 |---|---|---|
 | 启动报 `Access denied for user 'root'` | 数据库密码没填对 | 检查 `application-local.yml` 里的 `password`（见第 2 步） |
-| 启动报 `Unknown database 'book_resale'` | 没执行 `init.sql` | 先执行第 1 步 |
+| 启动报 `Unknown database 'book_resale'` | 没执行 `init_胡欣怡.sql` | 先执行第 1 步 |
 | 8080 端口被占用 | 上次的进程没关 | 换端口：`server.port: 8081`，或关掉旧进程 |
 | `doc.html` 打不开 | 端口不通或启动失败 | 先看控制台有没有 `Started BookResaleApplication` |
 | Maven 下载依赖很慢 | 首次下载全部依赖 | 工程已配阿里云镜像，首次约 1–3 分钟，属正常 |

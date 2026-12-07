@@ -89,6 +89,26 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
+            <!--
+                测试类文件名按作业规范要求补了成员姓名后缀（如 AuthApiTest_胡欣怡.java），
+                而 Surefire 默认只扫描 *Test.java / *Tests.java，
+                不改这里会出现「BUILD SUCCESS 但 0 个用例执行」的假绿灯。
+                所以显式补上 *Test_*.java 这条规则。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <include>**/*Tests.java</include>
+                        <include>**/*TestCase.java</include>
+                        <include>**/*Test_*.java</include>
+                        <include>**/*Tests_*.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
