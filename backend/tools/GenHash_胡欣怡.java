@@ -1,6 +1,6 @@
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-public class GenHash {
+public class GenHash_胡欣怡 {
     public static void main(String[] args) {
         BCryptPasswordEncoder enc = new BCryptPasswordEncoder();
         String h = enc.encode("123456");

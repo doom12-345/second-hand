@@ -1,0 +1,331 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2026" height="1226" viewBox="0 0 2026 1226">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="31" y="312.0" width="366" height="552.0" rx="14" fill="#000000" fill-opacity="0.022" stroke="#9E9E9E" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="46" y="300.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21" font-weight="700" fill="#1A1A1A">用户与账户</text>
+<rect x="429" y="185.0" width="366" height="806.0" rx="14" fill="#000000" fill-opacity="0.022" stroke="#9E9E9E" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="444" y="173.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21" font-weight="700" fill="#1A1A1A">图书与寄售</text>
+<rect x="827" y="172.0" width="366" height="832.0" rx="14" fill="#000000" fill-opacity="0.022" stroke="#9E9E9E" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="842" y="160.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21" font-weight="700" fill="#1A1A1A">购物与订单</text>
+<rect x="1225" y="286.0" width="366" height="604.0" rx="14" fill="#000000" fill-opacity="0.022" stroke="#9E9E9E" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1240" y="274.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21" font-weight="700" fill="#1A1A1A">支付与售后</text>
+<rect x="1623" y="299.0" width="366" height="578.0" rx="14" fill="#000000" fill-opacity="0.022" stroke="#9E9E9E" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1638" y="287.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="21" font-weight="700" fill="#1A1A1A">运营与结算</text>
+<path d="M 82 532.0 V 26 H 819.0 V 245.0 H 842" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82" cy="532.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="842" cy="245.0" r="3.4" fill="#4D4D4D"/>
+<path d="M 108 532.0 V 39 H 819.0 V 447.0 H 842" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="108" cy="532.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="842" cy="447.0" r="3.4" fill="#4D4D4D"/>
+<path d="M 480 633.0 V 52 H 1217.0 V 737.0 H 1240" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480" cy="633.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1240" cy="737.0" r="3.4" fill="#4D4D4D"/>
+<path d="M 134 532.0 V 65 H 1615.0 V 372.0 H 1638" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="134" cy="532.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1638" cy="372.0" r="3.4" fill="#4D4D4D"/>
+<path d="M 878 620.0 V 78 H 1615.0 V 372.0 H 1638" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="878" cy="620.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1638" cy="372.0" r="3.4" fill="#4D4D4D"/>
+<text x="1246.5" y="67" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:1</text>
+<path d="M 160 532.0 V 91 H 1615.0 V 574.0 H 1638" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="160" cy="532.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1638" cy="574.0" r="3.4" fill="#4D4D4D"/>
+<path d="M 82 708.0 V 104 H 1615.0 V 574.0 H 1638" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82" cy="708.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1638" cy="574.0" r="3.4" fill="#4D4D4D"/>
+<path d="M 214.0 532.0 V 498.0" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="214.0" cy="532.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="214.0" cy="498.0" r="3.4" fill="#4D4D4D"/>
+<text x="224.0" y="515.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 214.0 674.0 V 708.0" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="214.0" cy="674.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="214.0" cy="708.0" r="3.4" fill="#4D4D4D"/>
+<text x="224.0" y="691.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 444 299.0 H 422 V 327.0 H 444" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="444" cy="299.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="444" cy="327.0" r="3.4" fill="#4D4D4D"/>
+<text x="410" y="313.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="end" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 382 561.0 H 413.0 V 434.0 H 444" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="382" cy="561.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="444" cy="434.0" r="3.4" fill="#4D4D4D"/>
+<text x="397.5" y="552.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 612.0 599.0 V 633.0" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="612.0" cy="599.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="612.0" cy="633.0" r="3.4" fill="#4D4D4D"/>
+<text x="622.0" y="616.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:1</text>
+<path d="M 780 300.0 H 806 V 730.0 H 780" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="300.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="780" cy="730.0" r="3.4" fill="#4D4D4D"/>
+<text x="812" y="515.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 612.0 827.0 V 861.0" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="612.0" cy="827.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="612.0" cy="861.0" r="3.4" fill="#4D4D4D"/>
+<text x="622.0" y="844.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 780 662.0 H 794.0 V 245.0 H 842" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="662.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="842" cy="245.0" r="3.4" fill="#4D4D4D"/>
+<text x="787.0" y="653.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 1010.0 586.0 V 620.0" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1010.0" cy="586.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1010.0" cy="620.0" r="3.4" fill="#4D4D4D"/>
+<text x="1020.0" y="603.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 780 662.0 H 811.0 V 649.0 H 842" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="662.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="842" cy="649.0" r="3.4" fill="#4D4D4D"/>
+<text x="795.5" y="671.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 780 434.0 H 828.0 V 649.0 H 842" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="780" cy="434.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="842" cy="649.0" r="3.4" fill="#4D4D4D"/>
+<text x="804.0" y="425.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 1178 502.0 H 1204 V 919.0 H 1178" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1178" cy="502.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1178" cy="919.0" r="3.4" fill="#4D4D4D"/>
+<text x="1210" y="710.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="start" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:1</text>
+<path d="M 1178 447.0 H 1183.5 V 359.0 H 1240" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1178" cy="447.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1240" cy="359.0" r="3.4" fill="#4D4D4D"/>
+<text x="1180.75" y="438.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 1178 447.0 H 1200.5 V 535.0 H 1240" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1178" cy="447.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1240" cy="535.0" r="3.4" fill="#4D4D4D"/>
+<text x="1189.25" y="456.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 1178 649.0 H 1217.5 V 535.0 H 1240" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1178" cy="649.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1240" cy="535.0" r="3.4" fill="#4D4D4D"/>
+<text x="1197.75" y="640.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:N</text>
+<path d="M 1178 649.0 H 1234.5 V 737.0 H 1240" fill="none" stroke="#4D4D4D" stroke-width="1.5" stroke-opacity="0.95" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1178" cy="649.0" r="3.4" fill="#4D4D4D"/>
+<circle cx="1240" cy="737.0" r="3.4" fill="#4D4D4D"/>
+<text x="1206.25" y="658.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14.5" font-weight="700" fill="#1A1A1A" text-anchor="middle" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.95" paint-order="stroke">1:1</text>
+<rect x="46" y="532.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 46 541.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="59" y="559.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">user_info</text>
+<text x="59" y="581.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">用户表</text>
+<rect x="56" y="595.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="69.5" y="609.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="91" y="609.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<text x="91" y="635.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">username</text>
+<text x="91" y="661.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">role</text>
+<rect x="46" y="356.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 46 365.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="59" y="383.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">user_address</text>
+<text x="59" y="405.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">收货地址表</text>
+<rect x="56" y="419.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="69.5" y="433.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="91" y="433.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="56" y="445.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="69.5" y="459.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="91" y="459.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">user_id</text>
+<text x="91" y="485.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">receiver_name</text>
+<rect x="46" y="708.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 46 717.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="59" y="735.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">seller_bank_account</text>
+<text x="59" y="757.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">收款账户表</text>
+<rect x="56" y="771.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="69.5" y="785.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="91" y="785.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="56" y="797.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="69.5" y="811.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="91" y="811.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">user_id</text>
+<text x="91" y="837.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">account_no</text>
+<rect x="444" y="229.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 444 238.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="457" y="256.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">book_category</text>
+<text x="457" y="278.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">图书分类表</text>
+<rect x="454" y="292.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="467.5" y="306.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="489" y="306.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="454" y="318.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="332.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="332.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">parent_id</text>
+<text x="489" y="358.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">name</text>
+<rect x="444" y="405.0" width="336" height="194" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 444 414.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="457" y="432.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">consignment</text>
+<text x="457" y="454.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">寄售单表</text>
+<rect x="454" y="468.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="467.5" y="482.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="489" y="482.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="454" y="494.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="508.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="508.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">seller_id</text>
+<rect x="454" y="520.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="534.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="534.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">book_id</text>
+<rect x="454" y="546.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="560.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="560.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">audit_admin_id</text>
+<text x="489" y="586.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">status</text>
+<rect x="444" y="633.0" width="336" height="194" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 444 642.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="457" y="660.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">book_info</text>
+<text x="457" y="682.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">图书商品表</text>
+<rect x="454" y="696.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="467.5" y="710.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="489" y="710.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="454" y="722.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="736.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="736.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">consignment_id</text>
+<rect x="454" y="748.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="762.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="762.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">category_id</text>
+<rect x="454" y="774.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="788.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="788.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">seller_id</text>
+<text x="489" y="814.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">sale_status</text>
+<rect x="444" y="861.0" width="336" height="116" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 444 870.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="457" y="888.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">book_image</text>
+<text x="457" y="910.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">图书图片表</text>
+<rect x="454" y="924.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="467.5" y="938.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="489" y="938.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="454" y="950.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="467.5" y="964.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="489" y="964.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">book_id</text>
+<rect x="842" y="216.0" width="336" height="168" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 842 225.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="855" y="243.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">cart_item</text>
+<text x="855" y="265.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">购物车表</text>
+<rect x="852" y="279.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="865.5" y="293.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="887" y="293.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="852" y="305.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="319.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="319.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">user_id</text>
+<rect x="852" y="331.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="345.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="345.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">book_id</text>
+<text x="887" y="371.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">quantity</text>
+<rect x="842" y="418.0" width="336" height="168" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 842 427.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="855" y="445.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">order_info</text>
+<text x="855" y="467.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">订单主表</text>
+<rect x="852" y="481.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="865.5" y="495.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="887" y="495.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="852" y="507.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="521.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="521.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">buyer_id</text>
+<rect x="852" y="533.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="547.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="547.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">logistics_id</text>
+<text x="887" y="573.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">order_status</text>
+<rect x="842" y="620.0" width="336" height="194" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 842 629.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="855" y="647.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">order_item</text>
+<text x="855" y="669.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">订单明细表</text>
+<rect x="852" y="683.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="865.5" y="697.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="887" y="697.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="852" y="709.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="723.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="723.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_id</text>
+<rect x="852" y="735.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="749.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="749.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">book_id</text>
+<rect x="852" y="761.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="775.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="775.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">consignment_id</text>
+<rect x="852" y="787.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="801.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="801.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">seller_id</text>
+<rect x="842" y="848.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 842 857.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="855" y="875.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">order_logistics</text>
+<text x="855" y="897.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">物流信息表</text>
+<rect x="852" y="911.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="865.5" y="925.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="887" y="925.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="852" y="937.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="865.5" y="951.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="887" y="951.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_id</text>
+<text x="887" y="977.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">tracking_no</text>
+<rect x="1240" y="330.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 1240 339.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="1253" y="357.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">payment_record</text>
+<text x="1253" y="379.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">支付记录表</text>
+<rect x="1250" y="393.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="1263.5" y="407.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1285" y="407.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="1250" y="419.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="433.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="433.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_id</text>
+<text x="1285" y="459.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#5C5C5C">pay_no</text>
+<rect x="1240" y="506.0" width="336" height="168" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 1240 515.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="1253" y="533.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">refund_apply</text>
+<text x="1253" y="555.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">退款申请表</text>
+<rect x="1250" y="569.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="1263.5" y="583.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1285" y="583.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="1250" y="595.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="609.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="609.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_id</text>
+<rect x="1250" y="621.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="635.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="635.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_item_id</text>
+<rect x="1250" y="647.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="661.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="661.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">apply_user_id</text>
+<rect x="1240" y="708.0" width="336" height="168" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 1240 717.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="1253" y="735.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">review</text>
+<text x="1253" y="757.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">评价表</text>
+<rect x="1250" y="771.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="1263.5" y="785.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1285" y="785.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="1250" y="797.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="811.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="811.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_item_id</text>
+<rect x="1250" y="823.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="837.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="837.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">book_id</text>
+<rect x="1250" y="849.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1263.5" y="863.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1285" y="863.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">user_id</text>
+<rect x="1638" y="343.0" width="336" height="168" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 1638 352.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="1651" y="370.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">settlement</text>
+<text x="1651" y="392.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">结算单表</text>
+<rect x="1648" y="406.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="1661.5" y="420.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1683" y="420.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="1648" y="432.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="446.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="446.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">seller_id</text>
+<rect x="1648" y="458.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="472.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="472.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">consignment_id</text>
+<rect x="1648" y="484.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="498.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="498.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">order_item_id</text>
+<rect x="1638" y="545.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 1638 554.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="1651" y="572.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">withdraw_apply</text>
+<text x="1651" y="594.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">提现申请表</text>
+<rect x="1648" y="608.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="1661.5" y="622.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1683" y="622.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="1648" y="634.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="648.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="648.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">seller_id</text>
+<rect x="1648" y="660.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="674.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="674.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">bank_account_id</text>
+<rect x="1638" y="721.0" width="336" height="142" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-opacity="1" stroke-width="1.3"/>
+<path d="M 1638 730.0 a 9 9 0 0 1 9 -9 h 318 a 9 9 0 0 1 9 9 v 49 h -336 z" fill="#3D3D3D"/>
+<text x="1651" y="748.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">admin_audit_log</text>
+<text x="1651" y="770.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17" fill="#FFFFFF" fill-opacity="0.88">审核日志表</text>
+<rect x="1648" y="784.0" width="27" height="18" rx="4" fill="#1A1A1A" stroke="none" stroke-width="1.1"/>
+<text x="1661.5" y="798.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1683" y="798.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">id</text>
+<rect x="1648" y="810.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="824.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="824.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">admin_id</text>
+<rect x="1648" y="836.0" width="27" height="18" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1"/>
+<text x="1661.5" y="850.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A" text-anchor="middle">FK</text>
+<text x="1683" y="850.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="19.5" fill="#1A1A1A" font-weight="600">biz_id</text>
+<line x1="46" y1="1194" x2="1980" y2="1194" stroke="#E0E0E0" stroke-width="1"/>
+<text x="46" y="1150" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="17.5" fill="#1A1A1A"><tspan font-weight="700">PK</tspan> 主键　　<tspan font-weight="700">FK</tspan> 外键　　　<tspan font-weight="700">1:N</tspan> 一对多　　<tspan font-weight="700">1:1</tspan> 一对一　　　未标注基数的跨域长连线均为 1:N</text>
+<text x="46" y="1177" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="16" fill="#4D4D4D">注：表间不建物理外键，引用完整性由应用层保证，故图中连线仅表示逻辑关联；admin_audit_log 通过 biz_type + biz_id 多态关联寄售单、图书、退款与提现，为免连线交叉，图中省略。</text>
+</svg>

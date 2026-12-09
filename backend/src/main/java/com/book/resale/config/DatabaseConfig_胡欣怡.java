@@ -8,13 +8,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * MyBatis-Plus 配置。
+ * 数据库访问层配置。
  * <p>
- * 1. 分页插件：所有列表接口统一用 Page 对象分页，不要自己在 SQL 里写 limit。
- * 2. 防全表更新插件：拦截没有 where 条件的 update/delete，避免误删整张表。
+ * 1. 分页插件：所有列表接口统一使用 Page 对象分页，不在 SQL 中手写 limit。
+ * 2. 防全表更新插件：拦截缺少 where 条件的 update 与 delete 语句，避免误改全表。
  */
 @Configuration
-public class MybatisPlusConfig_胡欣怡 {
+public class DatabaseConfig_胡欣怡 {
 
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {

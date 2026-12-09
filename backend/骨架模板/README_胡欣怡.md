@@ -1,23 +1,22 @@
-# 业务模块骨架（胡欣怡提供）
+# 业务模块骨架
 
-> 这个目录**不是源代码目录**，里面的 `.java` 不参与编译，是给四位组员抄的骨架。
-> 抄完之后请把你自己那份放进 `src/main/java/com/book/resale/...` 下，并按下表改名。
+本目录不是源代码目录。目录内的 `.java` 文件不参与编译，用于给四位业务模块负责人提供统一骨架。
+复制后请放入 `src/main/java/com/book/resale/...`，并按第二节的对应关系命名。
 
-## 一、怎么用（四步）
+## 一、使用步骤
 
-| 步骤 | 动作 |
+| 步骤 | 操作 |
 |---|---|
-| 1 | 从本目录复制你那个模块的模板，例如 `SellerController_夏雅茹.java` |
-| 2 | 粘贴到 `backend/src/main/java/com/book/resale/controller/seller/` 下 |
-| 3 | 文件里的 `TODO` 逐条替换成你的实现（返回 `Result_胡欣怡.fail(...)` 的占位行删掉） |
-| 4 | 跑一次 `mvn compile`，然后打开 `http://localhost:8080/doc.html` 确认接口出现在文档里 |
+| 1 | 复制本目录中属于自己模块的模板，例如 `SellerController_夏雅茹.java` |
+| 2 | 放入 `backend/src/main/java/com/book/resale/controller/` 下对应子包 |
+| 3 | 将文件内的 `TODO` 逐条替换为实现代码，并删除返回 `Result_胡欣怡.fail(...)` 的占位行 |
+| 4 | 执行 `mvn compile`，打开 `http://localhost:8080/doc.html` 确认接口已出现 |
 
-**这个目录里的文件不要改**——它是模板基线。改了别人抄到的就是错的。
-需要调整约定（路径、返回结构）找胡欣怡改模板，并在群里通知。
+本目录文件为模板基线，请勿修改。若需调整路径或返回结构，由胡欣怡统一修改模板并在群内通知。
 
 ## 二、四个模块的模板
 
-| 模块 | 模板文件 | 接手人 | 路径前缀 |
+| 模块 | 模板文件 | 负责人 | 路径前缀 |
 |---|---|---|---|
 | 卖家寄售 | `SellerController_夏雅茹.java` | 夏雅茹 | `/api/seller/` |
 | 买家购物 | `BuyerController_张慧文.java` | 张慧文 | `/api/buyer/`、`/api/public/` |
@@ -26,10 +25,10 @@
 
 完整接口清单见 `backend/docs/接口路径约定_胡欣怡.md`。
 
-## 三、Service 层怎么写（照着抄，不用我再建模板）
+## 三、Service 层写法
 
-Controller 只做三件事：接参数、调 Service、包成 `Result`。
-**业务判断一律写在 Service，Controller 里不许出现 if 业务判断。**
+Controller 只承担三件事：接收参数、调用 Service、包装为 `Result`。
+业务判断全部写在 Service 层，Controller 中不得出现业务分支。
 
 ```java
 // 1) 接口
@@ -60,7 +59,7 @@ public class ConsignmentServiceImpl_夏雅茹 implements ConsignmentService_夏�
     public PageResult_胡欣怡<ConsignmentVO_夏雅茹> pageMine(Long sellerId, PageQuery_胡欣怡 query, Integer status) {
         Page<Consignment_胡欣怡> page = query.toPage();
         LambdaQueryWrapper<Consignment_胡欣怡> wrapper = new LambdaQueryWrapper<Consignment_胡欣怡>()
-                .eq(Consignment_胡欣怡::getSellerId, sellerId)   // 归属校验写进查询条件
+                .eq(Consignment_胡欣怡::getSellerId, sellerId)   // 归属条件写进查询
                 .eq(status != null, Consignment_胡欣怡::getStatus, status)
                 .orderByDesc(Consignment_胡欣怡::getCreateTime);
         consignmentMapper.selectPage(page, wrapper);
@@ -69,23 +68,23 @@ public class ConsignmentServiceImpl_夏雅茹 implements ConsignmentService_夏�
 }
 ```
 
-## 四、四条必须遵守的约定
+## 四、四项强制约定
 
-### 1. 实体不能直接返回给前端
+### 4.1 实体不得直接返回前端
 
-实体里有 `is_deleted`、密码密文、身份证号、银行账号。**一律转成 VO 再返回。**
+实体包含 `is_deleted`、密码密文、身份证号与银行账号，须转换为 VO 后返回。
 
 ```java
-// ❌ 错：把 isDeleted 也吐出去了
+// 错误写法，isDeleted 等内部字段会一并返回
 return Result_胡欣怡.ok(consignmentMapper.selectById(id));
 
-// ✅ 对
+// 正确写法
 return Result_胡欣怡.ok(toVO(consignmentMapper.selectById(id)));
 ```
 
-### 2. 数据归属必须自己校验
+### 4.2 数据归属须自行校验
 
-路径前缀只保证「你是卖家」，**不保证「这张单是你的」**。
+路径前缀只保证角色符合要求，不保证该条数据属于当前用户。
 
 ```java
 Consignment_胡欣怡 c = consignmentMapper.selectById(id);
@@ -94,15 +93,14 @@ if (c == null || !c.getSellerId().equals(UserContext_胡欣怡.userId())) {
 }
 ```
 
-同理：买家只能看自己的订单、自己的购物车、自己的地址。
+买家查询订单、购物车、收货地址时同样需要附带归属条件。
 
-### 3. 库存与状态变更必须防并发
+### 4.3 库存与状态变更须防并发
 
-下单、支付、接单这类操作，不要「先查再改」，会有并发覆盖。
-用带条件的更新，靠数据库行锁保证只成功一次：
+下单、支付、审核等操作不得采用先查询后修改的写法，须使用条件更新，由数据库行锁保证仅一次成功：
 
 ```java
-// 只有 sale_status=1（在售）且 stock>0 时才扣减，返回影响行数
+// 仅当 sale_status = 1 且在售库存大于 0 时扣减，返回影响行数
 int affected = bookInfoMapper.update(null, new LambdaUpdateWrapper<BookInfo_胡欣怡>()
         .setSql("stock = stock - 1")
         .eq(BookInfo_胡欣怡::getId, bookId)
@@ -113,22 +111,22 @@ if (affected == 0) {
 }
 ```
 
-### 4. 改了图书数据要清首页缓存
+### 4.4 图书数据变更后须清首页缓存
 
-首页热门图书走 Redis。以下操作改完数据库必须调一句：
+首页热门图书走 Redis 缓存，下列操作在修改数据库后须调用一次：
 
 ```java
 homeService.evictHotBooks();   // HomeService_胡欣怡 已提供
 ```
 
-涉及的写操作：**上架、下架、售出、审核通过、改价、设置/取消热门、删除图书**。
-漏了会出现「管理端显示已下架、首页还在卖」，这是联调期最容易被抓到的 bug。
+涉及上架、下架、售出、审核通过、改价、设置或取消热门标记、删除图书。
+遗漏会导致管理端显示已下架而首页仍在展示，属于联调阶段最常见的问题。
 
-## 五、动手前先看一眼这两个现成的完整例子
+## 五、可参照的完整实现
 
-| 文件 | 看什么 |
+| 文件 | 参照内容 |
 |---|---|
-| `controller/HomeController_胡欣怡.java` | 一个最小可用的 Controller：怎么返回 `Result`、怎么写接口文档注解、怎么设响应头 |
-| `service/HomeService_胡欣怡.java` | 一个完整业务实现：读缓存、回源、写回、失效 |
+| `controller/HomeController_胡欣怡.java` | 最小可用 Controller：返回 `Result`、编写接口文档注解、设置响应头 |
+| `service/HomeService_胡欣怡.java` | 完整业务实现：读缓存、回源查询、回填、失效 |
 
-这两个是已实现并通过测试的代码，写法可以直接照搬。
+以上两份代码已通过测试，写法可直接沿用。
