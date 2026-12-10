@@ -38,7 +38,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { showSuccessToast } from 'vant'
-import { fetchLogistics } from '../api/order'
+import { fetchLogistics } from '../api/order_徐诗灏'
 
 /**
  * 物流轨迹页：数据来自 order_logistics.trace_detail（JSON 数组），

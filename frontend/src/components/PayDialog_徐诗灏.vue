@@ -21,7 +21,7 @@
 <script setup>
 import { ref } from 'vue'
 import { showLoadingToast, showSuccessToast, closeToast } from 'vant'
-import { payCallback, payOrder, money } from '../api/order'
+import { payCallback, payOrder, money } from '../api/order_徐诗灏'
 
 /**
  * 模拟支付：payOrder 生成支付流水 → payCallback 通知支付成功 → 订单变为待发货。

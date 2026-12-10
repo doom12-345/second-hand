@@ -127,7 +127,7 @@ import { showConfirmDialog, showSuccessToast } from 'vant'
 import {
   arbitrateRefund, auditRefund, cancelOrder, confirmOrder, confirmReturnReceived, fetchOrder, isAdmin,
   money, pushTrace, shipOrder
-} from '../api/order'
+} from '../api/order_徐诗灏'
 import PayDialog from '../components/PayDialog_徐诗灏.vue'
 
 const route = useRoute()

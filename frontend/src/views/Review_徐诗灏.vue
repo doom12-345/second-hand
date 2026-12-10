@@ -36,7 +36,7 @@
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showSuccessToast, showLoadingToast, closeToast } from 'vant'
-import { fetchOrder, submitReview } from '../api/order'
+import { fetchOrder, submitReview } from '../api/order_徐诗灏'
 
 /**
  * 评价页：对订单里每一本"未评价、未退款"的书打 1-5 星并写文字，可匿名。
