@@ -3,8 +3,8 @@ package com.book.resale.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.book.resale.common.BusinessException;
-import com.book.resale.common.ResultCode;
+import com.book.resale.common.BusinessException_胡欣怡;
+import com.book.resale.common.ResultCode_胡欣怡;
 import com.book.resale.common.enums.OrderStatus_徐诗灏;
 import com.book.resale.common.enums.RefundStatus_徐诗灏;
 import com.book.resale.dto.LogisticsTraceDTO_徐诗灏;
@@ -111,7 +111,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
             int quantity = entry.getValue();
             // 条件更新：库存足够才会成功，0 行说明已被别人买走
             if (externalMapper.deductStock(book.getId(), quantity) != 1) {
-                throw new BusinessException(ResultCode.STOCK_NOT_ENOUGH, "《" + book.getTitle() + "》库存不足");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STOCK_NOT_ENOUGH, "《" + book.getTitle() + "》库存不足");
             }
             externalMapper.markSoldOut(book.getId());
 
@@ -177,13 +177,13 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
                 quantities.merge(bookId, quantity, Integer::sum);
             }
             if (quantities.isEmpty()) {
-                throw new BusinessException(ResultCode.PARAM_ERROR, "请先在购物车勾选要结算的图书");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "请先在购物车勾选要结算的图书");
             }
             return quantities;
         }
         for (OrderCreateDTO_徐诗灏.Item item : dto.items()) {
             if (item.bookId() == null || item.quantity() == null || item.quantity() < 1) {
-                throw new BusinessException(ResultCode.PARAM_ERROR, "购买明细不合法：图书 ID 和数量（≥1）必填");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "购买明细不合法：图书 ID 和数量（≥1）必填");
             }
             quantities.merge(item.bookId(), item.quantity(), Integer::sum);
         }
@@ -195,7 +195,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
         if (dto != null && dto.addressId() != null) {
             Map<String, Object> address = externalMapper.selectAddress(dto.addressId(), buyerId);
             if (address == null) {
-                throw new BusinessException(ResultCode.NOT_FOUND, "收货地址不存在或不属于当前用户");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.NOT_FOUND, "收货地址不存在或不属于当前用户");
             }
             return new String[]{
                     (String) address.get("receiver_name"),
@@ -206,17 +206,17 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
                 && notBlank(dto.receiverAddress())) {
             return new String[]{dto.receiverName().trim(), dto.receiverPhone().trim(), dto.receiverAddress().trim()};
         }
-        throw new BusinessException(ResultCode.PARAM_ERROR, "请选择收货地址，或填写收货人、电话和地址");
+        throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "请选择收货地址，或填写收货人、电话和地址");
     }
 
     private OrderBookRow_徐诗灏 requirePurchasable(Long bookId) {
         OrderBookRow_徐诗灏 book = externalMapper.selectBook(bookId);
         if (book == null) {
-            throw new BusinessException(ResultCode.NOT_FOUND, "图书不存在或已下架（id=" + bookId + "）");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.NOT_FOUND, "图书不存在或已下架（id=" + bookId + "）");
         }
         boolean onSale = Integer.valueOf(1).equals(book.getAuditStatus()) && Integer.valueOf(1).equals(book.getSaleStatus());
         if (!onSale) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "《" + book.getTitle() + "》当前不可购买");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "《" + book.getTitle() + "》当前不可购买");
         }
         return book;
     }
@@ -406,11 +406,11 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
         OrderInfo_徐诗灏 order = getOrder(orderId);
         requireBuyer(order, buyerId);
         if (OrderStatus_徐诗灏.of(order.getOrderStatus()) != OrderStatus_徐诗灏.UNPAID) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "订单不是待付款状态，无需支付");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "订单不是待付款状态，无需支付");
         }
         int type = payType == null ? 1 : payType;
         if (type != 1 && type != 2) {
-            throw new BusinessException(ResultCode.PARAM_ERROR, "支付类型只能是 1 微信 或 2 支付宝");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "支付类型只能是 1 微信 或 2 支付宝");
         }
         PaymentRecord_徐诗灏 payment = paymentRecordMapper.selectOne(new LambdaQueryWrapper<PaymentRecord_徐诗灏>()
                 .eq(PaymentRecord_徐诗灏::getOrderId, orderId)
@@ -439,7 +439,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
         PaymentRecord_徐诗灏 payment = paymentRecordMapper.selectOne(
                 new LambdaQueryWrapper<PaymentRecord_徐诗灏>().eq(PaymentRecord_徐诗灏::getPayNo, dto.payNo()));
         if (payment == null) {
-            throw new BusinessException(ResultCode.NOT_FOUND, "支付流水不存在：" + dto.payNo());
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.NOT_FOUND, "支付流水不存在：" + dto.payNo());
         }
         // 幂等：第三方可能重复通知，已成功的流水直接忽略
         if (Integer.valueOf(1).equals(payment.getPayStatus())) {
@@ -486,7 +486,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
     public void ship(Long orderId, ShipDTO_徐诗灏 dto, Long adminId) {
         OrderInfo_徐诗灏 order = getOrder(orderId);
         if (order.getLogisticsId() != null) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该订单已发货，不能重复发货");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该订单已发货，不能重复发货");
         }
         LocalDateTime now = LocalDateTime.now();
 
@@ -524,7 +524,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
         getOrder(orderId);
         OrderLogistics_徐诗灏 logistics = logisticsOf(orderId);
         if (logistics == null) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "订单尚未发货，没有物流轨迹");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "订单尚未发货，没有物流轨迹");
         }
         LocalDateTime now = LocalDateTime.now();
         List<Map<String, Object>> traces = readTrace(logistics.getTraceDetail());
@@ -569,7 +569,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
             return objectMapper.readValue(json, new TypeReference<List<Map<String, Object>>>() {
             });
         } catch (IOException e) {
-            throw new BusinessException(ResultCode.SYSTEM_ERROR, "物流轨迹数据格式错误");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.SYSTEM_ERROR, "物流轨迹数据格式错误");
         }
     }
 
@@ -577,7 +577,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
         try {
             return objectMapper.writeValueAsString(traces);
         } catch (IOException e) {
-            throw new BusinessException(ResultCode.SYSTEM_ERROR, "物流轨迹序列化失败");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.SYSTEM_ERROR, "物流轨迹序列化失败");
         }
     }
 
@@ -660,7 +660,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
     public OrderInfo_徐诗灏 getOrder(Long orderId) {
         OrderInfo_徐诗灏 order = orderId == null ? null : orderInfoMapper.selectById(orderId);
         if (order == null) {
-            throw new BusinessException(ResultCode.NOT_FOUND, "订单不存在");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.NOT_FOUND, "订单不存在");
         }
         return order;
     }
@@ -683,7 +683,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
                 .eq(OrderInfo_徐诗灏::getOrderStatus, current.getCode())
                 .set(OrderInfo_徐诗灏::getOrderStatus, target.getCode()));
         if (rows != 1) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "订单状态刚被其他操作改变，请刷新后重试");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "订单状态刚被其他操作改变，请刷新后重试");
         }
         order.setOrderStatus(target.getCode());
     }
@@ -699,7 +699,7 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
 
     private void requireBuyer(OrderInfo_徐诗灏 order, Long userId) {
         if (userId == null || !userId.equals(order.getBuyerId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "无权操作他人的订单");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "无权操作他人的订单");
         }
     }
 
@@ -707,6 +707,6 @@ public class OrderServiceImpl_徐诗灏 implements OrderService_徐诗灏 {
         if (user.isAdmin() || user.userId().equals(order.getBuyerId())) {
             return;
         }
-        throw new BusinessException(ResultCode.FORBIDDEN, "无权查看他人的订单");
+        throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "无权查看他人的订单");
     }
 }

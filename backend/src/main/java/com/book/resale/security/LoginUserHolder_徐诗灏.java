@@ -1,9 +1,9 @@
 package com.book.resale.security;
 
-import com.book.resale.common.BusinessException;
-import com.book.resale.common.ResultCode;
-import com.book.resale.entity.UserInfo;
-import com.book.resale.mapper.UserInfoMapper;
+import com.book.resale.common.BusinessException_胡欣怡;
+import com.book.resale.common.ResultCode_胡欣怡;
+import com.book.resale.entity.UserInfo_胡欣怡;
+import com.book.resale.mapper.UserInfoMapper_胡欣怡;
 import org.springframework.stereotype.Component;
 
 /**
@@ -21,10 +21,10 @@ public class LoginUserHolder_徐诗灏 {
 
     public static final int ROLE_ADMIN = 3;
 
-    private final JwtUtil jwtUtil;
-    private final UserInfoMapper userInfoMapper;
+    private final JwtUtil_胡欣怡 jwtUtil;
+    private final UserInfoMapper_胡欣怡 userInfoMapper;
 
-    public LoginUserHolder_徐诗灏(JwtUtil jwtUtil, UserInfoMapper userInfoMapper) {
+    public LoginUserHolder_徐诗灏(JwtUtil_胡欣怡 jwtUtil, UserInfoMapper_胡欣怡 userInfoMapper) {
         this.jwtUtil = jwtUtil;
         this.userInfoMapper = userInfoMapper;
     }
@@ -38,18 +38,18 @@ public class LoginUserHolder_徐诗灏 {
 
     public LoginUser resolve(Long headerUserId, String authorization) {
         if (authorization != null && authorization.startsWith("Bearer ")) {
-            JwtUtil.Payload payload = jwtUtil.parse(authorization.substring(7).trim());
+            JwtUtil_胡欣怡.Payload payload = jwtUtil.parse(authorization.substring(7).trim());
             if (payload == null) {
-                throw new BusinessException(ResultCode.UNAUTHORIZED, "登录已过期，请重新登录");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.UNAUTHORIZED, "登录已过期，请重新登录");
             }
             return new LoginUser(payload.userId(), payload.role());
         }
         if (headerUserId == null || headerUserId <= 0) {
-            throw new BusinessException(ResultCode.UNAUTHORIZED, "请先登录（缺少 X-User-Id 请求头）");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.UNAUTHORIZED, "请先登录（缺少 X-User-Id 请求头）");
         }
-        UserInfo user = userInfoMapper.selectById(headerUserId);
+        UserInfo_胡欣怡 user = userInfoMapper.selectById(headerUserId);
         if (user == null || user.getStatus() == null || user.getStatus() != 1) {
-            throw new BusinessException(ResultCode.UNAUTHORIZED, "账号不存在或已被禁用");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.UNAUTHORIZED, "账号不存在或已被禁用");
         }
         return new LoginUser(user.getId(), user.getRole());
     }
@@ -58,7 +58,7 @@ public class LoginUserHolder_徐诗灏 {
     public LoginUser resolveAdmin(Long headerUserId, String authorization) {
         LoginUser user = resolve(headerUserId, authorization);
         if (!user.isAdmin()) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "该操作仅管理员可执行");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "该操作仅管理员可执行");
         }
         return user;
     }

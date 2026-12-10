@@ -2,8 +2,8 @@ package com.book.resale.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.book.resale.common.BusinessException;
-import com.book.resale.common.ResultCode;
+import com.book.resale.common.BusinessException_胡欣怡;
+import com.book.resale.common.ResultCode_胡欣怡;
 import com.book.resale.common.enums.OrderStatus_徐诗灏;
 import com.book.resale.common.enums.RefundStatus_徐诗灏;
 import com.book.resale.dto.RefundApplyDTO_徐诗灏;
@@ -74,11 +74,11 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
         // 1. 订单明细必须存在，并且属于当前买家的订单
         OrderItem_徐诗灏 item = orderItemMapper.selectById(dto.orderItemId());
         if (item == null) {
-            throw new BusinessException(ResultCode.NOT_FOUND, "订单明细不存在");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.NOT_FOUND, "订单明细不存在");
         }
         OrderInfo_徐诗灏 order = orderService.getOrder(item.getOrderId());
         if (!buyerId.equals(order.getBuyerId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "只能对自己的订单申请退款");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "只能对自己的订单申请退款");
         }
 
         // 2. 同一行商品不能同时有两个进行中的退款
@@ -88,42 +88,42 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
                         RefundStatus_徐诗灏.APPROVED.getCode(), RefundStatus_徐诗灏.RETURNING.getCode(),
                         RefundStatus_徐诗灏.REFUNDING.getCode()));
         if (active != null && active > 0) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该商品已有进行中的退款申请");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该商品已有进行中的退款申请");
         }
         // 已退款成功的商品，钱已经退了，不能再来一次
         Long finished = refundApplyMapper.selectCount(new LambdaQueryWrapper<RefundApply_徐诗灏>()
                 .eq(RefundApply_徐诗灏::getOrderItemId, item.getId())
                 .eq(RefundApply_徐诗灏::getApplyStatus, RefundStatus_徐诗灏.COMPLETED.getCode()));
         if (finished != null && finished > 0) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该商品已退款完成，不能再次申请");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该商品已退款完成，不能再次申请");
         }
 
         // 3. 订单状态：待发货 / 待收货 / 已完成（7 天内）才能退款
         OrderStatus_徐诗灏 status = OrderStatus_徐诗灏.of(order.getOrderStatus());
         if (status != OrderStatus_徐诗灏.UNDELIVERED && status != OrderStatus_徐诗灏.SHIPPED
                 && status != OrderStatus_徐诗灏.FINISHED) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED,
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED,
                     "订单当前是【" + status.getName() + "】，不能申请退款（未付款订单请直接取消）");
         }
         if (status == OrderStatus_徐诗灏.FINISHED && (order.getFinishTime() == null
                 || order.getFinishTime().plusDays(REFUND_WINDOW_DAYS).isBefore(LocalDateTime.now()))) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "订单完成已超过 " + REFUND_WINDOW_DAYS + " 天，不能申请退款");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "订单完成已超过 " + REFUND_WINDOW_DAYS + " 天，不能申请退款");
         }
 
         // 4. 退款类型：待发货只能仅退款；已发货 / 已完成必须退货退款
         int type = dto.refundType() == null
                 ? (status == OrderStatus_徐诗灏.UNDELIVERED ? 1 : 2) : dto.refundType();
         if (type != 1 && type != 2) {
-            throw new BusinessException(ResultCode.PARAM_ERROR, "退款类型只能是 1 仅退款 或 2 退货退款");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "退款类型只能是 1 仅退款 或 2 退货退款");
         }
         if (status != OrderStatus_徐诗灏.UNDELIVERED && type == 1) {
-            throw new BusinessException(ResultCode.PARAM_ERROR, "订单已发货，只能选择退货退款");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "订单已发货，只能选择退货退款");
         }
 
         // 5. 金额：不传表示该行全额，传了不能超过该行实付
         BigDecimal amount = dto.refundAmount() == null ? item.getTotalAmount() : dto.refundAmount();
         if (amount.compareTo(item.getTotalAmount()) > 0) {
-            throw new BusinessException(ResultCode.PARAM_ERROR, "退款金额不能超过该商品的成交金额 " + item.getTotalAmount());
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "退款金额不能超过该商品的成交金额 " + item.getTotalAmount());
         }
 
         RefundApply_徐诗灏 refund = new RefundApply_徐诗灏();
@@ -164,7 +164,7 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     public List<RefundVO_徐诗灏> listByOrder(Long orderId, LoginUser user) {
         OrderInfo_徐诗灏 order = orderService.getOrder(orderId);
         if (!user.isAdmin() && !user.userId().equals(order.getBuyerId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "无权查看他人的退款申请");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "无权查看他人的退款申请");
         }
         return toVOs(refundApplyMapper.selectList(new LambdaQueryWrapper<RefundApply_徐诗灏>()
                 .eq(RefundApply_徐诗灏::getOrderId, orderId)
@@ -190,10 +190,10 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     public RefundVO_徐诗灏 audit(Long refundId, RefundAuditDTO_徐诗灏 dto, LoginUser admin) {
         RefundApply_徐诗灏 refund = requireRefund(refundId);
         if (!Integer.valueOf(0).equals(refund.getApplyStatus())) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该申请已处理过，请刷新查看");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该申请已处理过，请刷新查看");
         }
         if (Integer.valueOf(1).equals(refund.getIsArbitration())) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该申请已进入仲裁，请使用仲裁接口处理");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该申请已进入仲裁，请使用仲裁接口处理");
         }
         decide(refund, dto, admin);
         log.info("退款初审 refundId={} approve={} adminId={}", refundId, dto.approve(), admin.userId());
@@ -205,10 +205,10 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     public RefundVO_徐诗灏 arbitrate(Long refundId, RefundAuditDTO_徐诗灏 dto, LoginUser admin) {
         RefundApply_徐诗灏 refund = requireRefund(refundId);
         if (!Integer.valueOf(1).equals(refund.getIsArbitration())) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该申请未进入仲裁，不能仲裁");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该申请未进入仲裁，不能仲裁");
         }
         if (!Integer.valueOf(0).equals(refund.getApplyStatus())) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该仲裁已作出判定，结果不可再次申诉");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该仲裁已作出判定，结果不可再次申诉");
         }
         decide(refund, dto, admin);
         log.info("退款仲裁 refundId={} approve={} adminId={}", refundId, dto.approve(), admin.userId());
@@ -244,11 +244,11 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     public RefundVO_徐诗灏 requestArbitration(Long refundId, Long buyerId) {
         RefundApply_徐诗灏 refund = requireRefund(refundId);
         if (!buyerId.equals(refund.getApplyUserId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "只能对自己的退款申请发起仲裁");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "只能对自己的退款申请发起仲裁");
         }
         boolean rejected = Integer.valueOf(RefundStatus_徐诗灏.REJECTED.getCode()).equals(refund.getApplyStatus());
         if (!rejected || Integer.valueOf(1).equals(refund.getIsArbitration())) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "只有被平台驳回的申请才能发起仲裁，且只能发起一次");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "只有被平台驳回的申请才能发起仲裁，且只能发起一次");
         }
         OrderInfo_徐诗灏 order = orderService.getOrder(refund.getOrderId());
         orderService.moveTo(order, OrderStatus_徐诗灏.REFUNDING, "申请仲裁");
@@ -264,13 +264,13 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     public RefundVO_徐诗灏 fillReturnTracking(Long refundId, Long buyerId, String trackingNo) {
         RefundApply_徐诗灏 refund = requireRefund(refundId);
         if (!buyerId.equals(refund.getApplyUserId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "只能操作自己的退款申请");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "只能操作自己的退款申请");
         }
         if (refund.getApplyStatus() != RefundStatus_徐诗灏.RETURNING.getCode()) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "当前不是退货中，不能填写退货单号");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "当前不是退货中，不能填写退货单号");
         }
         if (trackingNo == null || trackingNo.isBlank()) {
-            throw new BusinessException(ResultCode.PARAM_ERROR, "退货快递单号不能为空");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "退货快递单号不能为空");
         }
         refund.setReturnTrackingNo(trackingNo.trim());
         refundApplyMapper.updateById(refund);
@@ -282,7 +282,7 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     public RefundVO_徐诗灏 confirmReturnReceived(Long refundId, LoginUser admin) {
         RefundApply_徐诗灏 refund = requireRefund(refundId);
         if (refund.getApplyStatus() != RefundStatus_徐诗灏.RETURNING.getCode()) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "该申请不在退货中，不能确认收货");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "该申请不在退货中，不能确认收货");
         }
         refund.setReceiveTime(LocalDateTime.now());
         refundApplyMapper.updateById(refund);
@@ -355,7 +355,7 @@ public class RefundServiceImpl_徐诗灏 implements RefundService_徐诗灏 {
     private RefundApply_徐诗灏 requireRefund(Long refundId) {
         RefundApply_徐诗灏 refund = refundId == null ? null : refundApplyMapper.selectById(refundId);
         if (refund == null) {
-            throw new BusinessException(ResultCode.NOT_FOUND, "退款申请不存在");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.NOT_FOUND, "退款申请不存在");
         }
         return refund;
     }

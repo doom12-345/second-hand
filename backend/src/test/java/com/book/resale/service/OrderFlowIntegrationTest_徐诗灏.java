@@ -1,7 +1,7 @@
 package com.book.resale.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.book.resale.common.BusinessException;
+import com.book.resale.common.BusinessException_胡欣怡;
 import com.book.resale.dto.OrderCreateDTO_徐诗灏;
 import com.book.resale.dto.PayCallbackDTO_徐诗灏;
 import com.book.resale.dto.RefundApplyDTO_徐诗灏;
@@ -91,9 +91,9 @@ class OrderFlowIntegrationTest_徐诗灏 {
     @Test
     void otherBuyerCannotSeeOrCancelMyOrder() {
         Long orderId = createOrder();
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> orderService.detail(orderId, new LoginUser(OTHER_BUYER, 1)));
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> orderService.cancel(orderId, new LoginUser(OTHER_BUYER, 1), null));
     }
 
@@ -133,7 +133,7 @@ class OrderFlowIntegrationTest_徐诗灏 {
         assertEquals("匿名用户", reviewService.listByBook(4L).get(0).nickname());
         assertEquals(1, reviewService.listByOrder(orderId, new LoginUser(BUYER, 1)).size());
         // 一本书只能评价一次
-        assertThrows(BusinessException.class, () -> reviewService.submit(BUYER, orderId,
+        assertThrows(BusinessException_胡欣怡.class, () -> reviewService.submit(BUYER, orderId,
                 new ReviewSubmitDTO_徐诗灏(false, List.of(new ReviewSubmitDTO_徐诗灏.Item(finished.items().get(0).id(), 4, null, null)))));
     }
 
@@ -156,10 +156,10 @@ class OrderFlowIntegrationTest_徐诗灏 {
         assertEquals(5, after.items().get(0).refundStatus());
         assertEquals(stockBefore + 1, externalMapper.selectBook(4L).getStock());
         assertEquals(Boolean.TRUE, after.actions().get("canRefund"), "另一本书仍可申请退款");
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> refundService.apply(BUYER, new RefundApplyDTO_徐诗灏(itemId, 1, "DAMAGE", null, null, null)));
         // 已完成的申请不能重复审核
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> refundService.audit(refundId, new RefundAuditDTO_徐诗灏(true, null), new LoginUser(ADMIN, 3)));
     }
 
@@ -180,8 +180,8 @@ class OrderFlowIntegrationTest_徐诗灏 {
         refundService.arbitrate(refundId, new RefundAuditDTO_徐诗灏(true, "仲裁：同意退款"), new LoginUser(ADMIN, 3));
         assertEquals(5, refundService.listByOrder(orderId, new LoginUser(BUYER, 1)).get(0).applyStatus());
         // 已退款的一行不能再申请，也不能再仲裁
-        assertThrows(BusinessException.class, () -> refundService.requestArbitration(refundId, BUYER));
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class, () -> refundService.requestArbitration(refundId, BUYER));
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> refundService.arbitrate(refundId, new RefundAuditDTO_徐诗灏(true, null), new LoginUser(ADMIN, 3)));
     }
 
@@ -191,7 +191,7 @@ class OrderFlowIntegrationTest_徐诗灏 {
         OrderVO_徐诗灏 vo = orderService.detail(orderId, new LoginUser(BUYER, 1));
         Long itemId = vo.items().get(1).id();
         // 已发货：不能选仅退款
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> refundService.apply(BUYER, new RefundApplyDTO_徐诗灏(itemId, 1, "DAMAGE", null, null, null)));
 
         refundService.apply(BUYER, new RefundApplyDTO_徐诗灏(itemId, null, "QUALITY", "品相不符", null, null));
@@ -216,15 +216,15 @@ class OrderFlowIntegrationTest_徐诗灏 {
         assertEquals(4, orderService.detail(orderId, new LoginUser(BUYER, 1)).orderStatus());
         assertEquals("超时未支付，系统自动关闭", orderService.detail(orderId, new LoginUser(BUYER, 1)).cancelReason());
         // 已取消的订单不能支付
-        assertThrows(BusinessException.class, () -> orderService.pay(orderId, BUYER, 1));
+        assertThrows(BusinessException_胡欣怡.class, () -> orderService.pay(orderId, BUYER, 1));
     }
 
     @Test
     void unpaidOrderCannotBeShippedOrConfirmed() {
         Long orderId = createOrder();
-        assertThrows(BusinessException.class,
+        assertThrows(BusinessException_胡欣怡.class,
                 () -> orderService.ship(orderId, new ShipDTO_徐诗灏("顺丰", "SF000"), ADMIN));
-        assertThrows(BusinessException.class, () -> orderService.confirmReceive(orderId, BUYER));
+        assertThrows(BusinessException_胡欣怡.class, () -> orderService.confirmReceive(orderId, BUYER));
     }
 
     @Test

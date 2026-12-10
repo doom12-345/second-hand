@@ -1,7 +1,7 @@
 package com.book.resale.statemachine;
 
-import com.book.resale.common.BusinessException;
-import com.book.resale.common.ResultCode;
+import com.book.resale.common.BusinessException_胡欣怡;
+import com.book.resale.common.ResultCode_胡欣怡;
 import com.book.resale.common.enums.OrderStatus_徐诗灏;
 
 import java.util.EnumSet;
@@ -53,7 +53,7 @@ public final class OrderStateMachine_徐诗灏 {
      */
     public static void ensureTransition(OrderStatus_徐诗灏 current, OrderStatus_徐诗灏 target, String action) {
         if (!canTransition(current, target)) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED,
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED,
                     "订单当前是【" + current.getName() + "】，不能执行「" + action + "」");
         }
     }

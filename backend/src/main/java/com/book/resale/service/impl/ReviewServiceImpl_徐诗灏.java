@@ -1,8 +1,8 @@
 package com.book.resale.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.book.resale.common.BusinessException;
-import com.book.resale.common.ResultCode;
+import com.book.resale.common.BusinessException_胡欣怡;
+import com.book.resale.common.ResultCode_胡欣怡;
 import com.book.resale.common.enums.OrderStatus_徐诗灏;
 import com.book.resale.common.enums.RefundStatus_徐诗灏;
 import com.book.resale.dto.ReviewSubmitDTO_徐诗灏;
@@ -10,11 +10,11 @@ import com.book.resale.entity.OrderInfo_徐诗灏;
 import com.book.resale.entity.OrderItem_徐诗灏;
 import com.book.resale.entity.RefundApply_徐诗灏;
 import com.book.resale.entity.Review_徐诗灏;
-import com.book.resale.entity.UserInfo;
+import com.book.resale.entity.UserInfo_胡欣怡;
 import com.book.resale.mapper.OrderItemMapper_徐诗灏;
 import com.book.resale.mapper.RefundApplyMapper_徐诗灏;
 import com.book.resale.mapper.ReviewMapper_徐诗灏;
-import com.book.resale.mapper.UserInfoMapper;
+import com.book.resale.mapper.UserInfoMapper_胡欣怡;
 import com.book.resale.security.LoginUserHolder_徐诗灏.LoginUser;
 import com.book.resale.service.OrderService_徐诗灏;
 import com.book.resale.service.ReviewService_徐诗灏;
@@ -47,11 +47,11 @@ public class ReviewServiceImpl_徐诗灏 implements ReviewService_徐诗灏 {
     private final ReviewMapper_徐诗灏 reviewMapper;
     private final OrderItemMapper_徐诗灏 orderItemMapper;
     private final RefundApplyMapper_徐诗灏 refundApplyMapper;
-    private final UserInfoMapper userInfoMapper;
+    private final UserInfoMapper_胡欣怡 userInfoMapper;
     private final OrderService_徐诗灏 orderService;
 
     public ReviewServiceImpl_徐诗灏(ReviewMapper_徐诗灏 reviewMapper, OrderItemMapper_徐诗灏 orderItemMapper,
-                                    RefundApplyMapper_徐诗灏 refundApplyMapper, UserInfoMapper userInfoMapper,
+                                    RefundApplyMapper_徐诗灏 refundApplyMapper, UserInfoMapper_胡欣怡 userInfoMapper,
                                     OrderService_徐诗灏 orderService) {
         this.reviewMapper = reviewMapper;
         this.orderItemMapper = orderItemMapper;
@@ -65,10 +65,10 @@ public class ReviewServiceImpl_徐诗灏 implements ReviewService_徐诗灏 {
     public void submit(Long buyerId, Long orderId, ReviewSubmitDTO_徐诗灏 dto) {
         OrderInfo_徐诗灏 order = orderService.getOrder(orderId);
         if (!buyerId.equals(order.getBuyerId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "只能评价自己的订单");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "只能评价自己的订单");
         }
         if (OrderStatus_徐诗灏.of(order.getOrderStatus()) != OrderStatus_徐诗灏.FINISHED) {
-            throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "订单完成后才能评价");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "订单完成后才能评价");
         }
         Map<Long, OrderItem_徐诗灏> items = new HashMap<>();
         for (OrderItem_徐诗灏 item : orderService.items(orderId)) {
@@ -86,16 +86,16 @@ public class ReviewServiceImpl_徐诗灏 implements ReviewService_徐诗灏 {
         for (ReviewSubmitDTO_徐诗灏.Item input : dto.reviews()) {
             OrderItem_徐诗灏 item = items.get(input.orderItemId());
             if (item == null) {
-                throw new BusinessException(ResultCode.PARAM_ERROR, "订单里没有这条商品，不能评价");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "订单里没有这条商品，不能评价");
             }
             if (!seen.add(item.getId())) {
-                throw new BusinessException(ResultCode.PARAM_ERROR, "同一本书不能重复评价");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.PARAM_ERROR, "同一本书不能重复评价");
             }
             if (Integer.valueOf(1).equals(item.getIsReviewed())) {
-                throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "《" + item.getBookTitle() + "》已评价过");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "《" + item.getBookTitle() + "》已评价过");
             }
             if (refundedItems.contains(item.getId())) {
-                throw new BusinessException(ResultCode.STATUS_NOT_ALLOWED, "《" + item.getBookTitle() + "》已退款，不能评价");
+                throw new BusinessException_胡欣怡(ResultCode_胡欣怡.STATUS_NOT_ALLOWED, "《" + item.getBookTitle() + "》已退款，不能评价");
             }
             Review_徐诗灏 review = new Review_徐诗灏();
             review.setOrderId(orderId);
@@ -119,7 +119,7 @@ public class ReviewServiceImpl_徐诗灏 implements ReviewService_徐诗灏 {
     public List<ReviewVO_徐诗灏> listByOrder(Long orderId, LoginUser user) {
         OrderInfo_徐诗灏 order = orderService.getOrder(orderId);
         if (!user.isAdmin() && !user.userId().equals(order.getBuyerId())) {
-            throw new BusinessException(ResultCode.FORBIDDEN, "无权查看他人的评价");
+            throw new BusinessException_胡欣怡(ResultCode_胡欣怡.FORBIDDEN, "无权查看他人的评价");
         }
         return toVOs(reviewMapper.selectList(new LambdaQueryWrapper<Review_徐诗灏>()
                 .eq(Review_徐诗灏::getOrderId, orderId)
@@ -142,7 +142,7 @@ public class ReviewServiceImpl_徐诗灏 implements ReviewService_徐诗灏 {
         }
         List<Long> userIds = reviews.stream().map(Review_徐诗灏::getUserId).distinct().toList();
         Map<Long, String> nicknames = new HashMap<>();
-        for (UserInfo user : userInfoMapper.selectBatchIds(userIds)) {
+        for (UserInfo_胡欣怡 user : userInfoMapper.selectBatchIds(userIds)) {
             nicknames.put(user.getId(), user.getNickname() == null || user.getNickname().isBlank()
                     ? user.getUsername() : user.getNickname());
         }

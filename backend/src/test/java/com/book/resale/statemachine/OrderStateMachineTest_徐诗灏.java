@@ -1,6 +1,6 @@
 package com.book.resale.statemachine;
 
-import com.book.resale.common.BusinessException;
+import com.book.resale.common.BusinessException_胡欣怡;
 import com.book.resale.common.enums.OrderStatus_徐诗灏;
 import org.junit.jupiter.api.Test;
 
@@ -51,7 +51,7 @@ class OrderStateMachineTest_徐诗灏 {
 
     @Test
     void illegalTransitionThrowsReadableMessage() {
-        BusinessException e = assertThrows(BusinessException.class,
+        BusinessException_胡欣怡 e = assertThrows(BusinessException_胡欣怡.class,
                 () -> OrderStateMachine_徐诗灏.ensureTransition(OrderStatus_徐诗灏.UNPAID, OrderStatus_徐诗灏.FINISHED, "确认收货"));
         assertEquals(1004, e.getCode());
         assertTrue(e.getMessage().contains("待付款"));

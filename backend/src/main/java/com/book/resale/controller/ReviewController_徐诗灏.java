@@ -1,6 +1,6 @@
 package com.book.resale.controller;
 
-import com.book.resale.common.Result;
+import com.book.resale.common.Result_胡欣怡;
 import com.book.resale.dto.ReviewSubmitDTO_徐诗灏;
 import com.book.resale.security.LoginUserHolder_徐诗灏;
 import com.book.resale.security.LoginUserHolder_徐诗灏.LoginUser;
@@ -41,28 +41,28 @@ public class ReviewController_徐诗灏 {
 
     @Operation(summary = "提交评价", description = "订单完成后，对订单里的书逐本打 1-5 星并写文字，可匿名；一本书只能评价一次")
     @PostMapping("/order/{orderId}")
-    public Result<Void> submit(
+    public Result_胡欣怡<Void> submit(
             @Parameter(description = "用户 ID") @RequestHeader(value = "X-User-Id", required = false) Long headerUserId,
             @RequestHeader(value = "Authorization", required = false) String authorization,
             @PathVariable Long orderId,
             @Valid @RequestBody ReviewSubmitDTO_徐诗灏 dto) {
         LoginUser user = userHolder.resolve(headerUserId, authorization);
         reviewService.submit(user.userId(), orderId, dto);
-        return Result.ok("评价成功", null);
+        return Result_胡欣怡.ok("评价成功", null);
     }
 
     @Operation(summary = "某订单的评价", description = "买家本人或管理员可查看")
     @GetMapping("/order/{orderId}")
-    public Result<List<ReviewVO_徐诗灏>> listByOrder(
+    public Result_胡欣怡<List<ReviewVO_徐诗灏>> listByOrder(
             @Parameter(description = "用户 ID") @RequestHeader(value = "X-User-Id", required = false) Long headerUserId,
             @RequestHeader(value = "Authorization", required = false) String authorization,
             @PathVariable Long orderId) {
-        return Result.ok(reviewService.listByOrder(orderId, userHolder.resolve(headerUserId, authorization)));
+        return Result_胡欣怡.ok(reviewService.listByOrder(orderId, userHolder.resolve(headerUserId, authorization)));
     }
 
     @Operation(summary = "某本书的评价", description = "公开接口，图书详情页展示；匿名评价只显示\"匿名用户\"")
     @GetMapping
-    public Result<List<ReviewVO_徐诗灏>> listByBook(@RequestParam Long bookId) {
-        return Result.ok(reviewService.listByBook(bookId));
+    public Result_胡欣怡<List<ReviewVO_徐诗灏>> listByBook(@RequestParam Long bookId) {
+        return Result_胡欣怡.ok(reviewService.listByBook(bookId));
     }
 }

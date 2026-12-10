@@ -6,12 +6,18 @@
  *   node OrderSmokeTest_徐诗灏.mjs
  *
  * 说明：
+ *  - 登录模块已合并：脚本先用演示账号换 token，再带 Authorization: Bearer 调业务接口；
  *  - 使用演示账号 buyer01(id=2) 下单、admin(id=1) 做管理员操作；
- *  - 会真实写入数据（订单、支付流水、评价、结算单），执行后可重新导入 03-数据库/init.sql 恢复演示数据；
+ *  - 会真实写入数据（订单、支付流水、评价、结算单），执行后可重新导入 03-数据库/init_胡欣怡.sql 恢复演示数据；
  *  - 需要 Node.js 18 以上（用到内置 fetch）。
  */
 
 const BASE = process.env.API_BASE || 'http://localhost:8080'
+
+// 演示账号：初始化脚本里所有账号密码都是 123456
+const ACCOUNTS = { 1: 'admin', 2: 'buyer01', 3: 'buyer02' }
+const PASSWORD = '123456'
+const tokens = {}
 
 let passed = 0
 let failed = 0
@@ -26,20 +32,43 @@ function assert(condition, name, detail) {
   }
 }
 
-async function call(method, path, { user, body, query } = {}) {
-  const url = BASE + path + (query ? '?' + new URLSearchParams(query) : '')
-  const res = await fetch(url, {
-    method,
-    headers: { 'Content-Type': 'application/json', ...(user ? { 'X-User-Id': String(user) } : {}) },
-    body: body === undefined ? undefined : JSON.stringify(body)
+/** 取某个演示账号的 token，同一个账号只登录一次 */
+async function tokenOf(user) {
+  const name = ACCOUNTS[user] || 'buyer01'
+  if (tokens[name]) return tokens[name]
+  const res = await fetch(BASE + '/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: name, password: PASSWORD })
   })
+  const body = await res.json()
+  if (body.code !== 200 || !body.data) {
+    throw new Error('演示账号登录失败：' + JSON.stringify(body))
+  }
+  tokens[name] = body.data.token
+  return tokens[name]
+}
+
+async function call(method, path, { user, body, query, noAuth } = {}) {
+  const url = BASE + path + (query ? '?' + new URLSearchParams(query) : '')
+  const headers = { 'Content-Type': 'application/json' }
+  // noAuth 用来测"未登录"分支：故意不带 token
+  if (!noAuth) headers.Authorization = `Bearer ${await tokenOf(user || 2)}`
+  const res = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
   return res.json()
 }
 
 async function main() {
   console.log('== 1. 下单（从购物车勾选项生成） ==')
   const created = await call('POST', '/api/orders', { user: 2, body: { addressId: 1, remark: '冒烟测试订单' } })
-  assert(created.code === 200, '下单成功', created)
+  // 下单会清空已勾选的购物车项，所以这个脚本要用干净的演示数据跑
+  if (created.code !== 200) {
+    console.error('下单失败：' + JSON.stringify(created))
+    console.error('本脚本要求演示数据未被消费过（购物车里有勾选的书）。')
+    console.error('请先执行：mysql -uroot -p < 03-数据库/init_胡欣怡.sql，然后再跑一次。')
+    process.exit(1)
+  }
+  assert(true, '下单成功', created)
   const orderId = created.data
   const detail = await call('GET', `/api/orders/${orderId}`, { user: 2 })
   assert(detail.data?.orderStatus === 0, '订单状态为 0 待付款', detail.data)
@@ -49,8 +78,8 @@ async function main() {
     '应付金额 = 商品金额 - 满减 + 运费', detail.data)
 
   console.log('== 2. 未登录 / 越权访问 ==')
-  const anonymous = await call('GET', `/api/orders/${orderId}`)
-  assert(anonymous.code === 401, '不带 X-User-Id 返回 401', anonymous)
+  const anonymous = await call('GET', `/api/orders/${orderId}`, { noAuth: true })
+  assert(anonymous.code === 401, '不带 token 返回 401', anonymous)
   const other = await call('GET', `/api/orders/${orderId}`, { user: 3 })
   assert(other.code === 403, '别的买家查看返回 403', other)
   const notAdmin = await call('POST', `/api/orders/${orderId}/ship`, { user: 2, body: { expressCompany: '顺丰', trackingNo: 'SF1' } })

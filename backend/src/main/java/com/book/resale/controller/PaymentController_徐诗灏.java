@@ -1,6 +1,6 @@
 package com.book.resale.controller;
 
-import com.book.resale.common.Result;
+import com.book.resale.common.Result_胡欣怡;
 import com.book.resale.dto.PayCallbackDTO_徐诗灏;
 import com.book.resale.service.OrderService_徐诗灏;
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,7 +32,7 @@ public class PaymentController_徐诗灏 {
 
     @Operation(summary = "支付结果回调", description = "模拟支付：传 payNo 和 success=true，订单即从待付款变为待发货。重复回调会被忽略（幂等）")
     @PostMapping("/callback")
-    public Result<String> callback(@Valid @RequestBody PayCallbackDTO_徐诗灏 dto) {
-        return Result.ok(orderService.handlePayCallback(dto), null);
+    public Result_胡欣怡<String> callback(@Valid @RequestBody PayCallbackDTO_徐诗灏 dto) {
+        return Result_胡欣怡.ok(orderService.handlePayCallback(dto), null);
     }
 }
