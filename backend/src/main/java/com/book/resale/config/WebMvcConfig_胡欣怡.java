@@ -20,7 +20,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * 4. /api/public/**  游客可读的公开数据（首页轮播、分类树、图书详情等）。
  *    这是给组员准备的唯一一个「可以整段放行」的前缀：只有不需要登录的数据才放这里，
  *    管理类接口一律不许挂到 /api/public 下面；
- * 5. /api/auth/register  注册接口（待实现，实现后放开这一行）。
+ * 5. /api/auth/register  注册接口，访客还没有账号，必须放行。
  */
 @Configuration
 public class WebMvcConfig_胡欣怡 implements WebMvcConfigurer {
@@ -37,6 +37,7 @@ public class WebMvcConfig_胡欣怡 implements WebMvcConfigurer {
                 .addPathPatterns("/api/**")
                 .excludePathPatterns(
                         "/api/auth/login",
+                        "/api/auth/register",
                         "/api/health",
                         "/api/ping",
                         "/api/home/hot-books",

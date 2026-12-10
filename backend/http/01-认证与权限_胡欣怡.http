@@ -1,5 +1,5 @@
 ### ============================================================
-### 01 登录与权限
+### 01 注册、登录与权限
 ### 演示账号（密码统一 123456，见 03-数据库/init_胡欣怡.sql）：
 ###   buyer01  买家
 ###   seller01 卖家
@@ -7,6 +7,44 @@
 ### ============================================================
 
 @host = http://localhost:8080
+
+
+### 0. 注册：新用户
+# 期望：code=200，直接返回 token，data.user.role=1，响应体里没有 password
+# 注意：会往 user_info 写一条记录。重复执行同一用户名返回 1005，属预期，改个名字即可
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo2026",
+  "phone": "13700000001",
+  "password": "abc123456",
+  "nickname": "演示账号"
+}
+
+
+### 0.1 注册：用户名重复
+# 期望：code=1005。先执行上一条，再执行本条
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo2026",
+  "phone": "13700000002",
+  "password": "abc123456"
+}
+
+
+### 0.2 注册：密码过短
+# 期望：code=400，参数校验拦截，不写库
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo2027",
+  "phone": "13700000003",
+  "password": "123"
+}
 
 
 ### 1. 登录：买家
@@ -72,6 +110,70 @@ GET {{host}}/api/auth/me
 Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
 
 
+### 6.1 修改个人信息：改昵称
+# 期望：code=200，data.nickname=林小满2026，其余字段保持原值
+# 注意：会改掉演示账号 buyer01 的昵称，下一条会改回来
+PUT {{host}}/api/auth/profile
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+Content-Type: application/json
+
+{
+  "nickname": "林小满2026"
+}
+
+
+### 6.2 恢复演示账号昵称
+# 期望：code=200，data.nickname=林小满
+PUT {{host}}/api/auth/profile
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+Content-Type: application/json
+
+{
+  "nickname": "林小满"
+}
+
+
+### 6.3 修改个人信息：手机号格式非法
+# 期望：code=400，规则与注册用的是同一套
+PUT {{host}}/api/auth/profile
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+Content-Type: application/json
+
+{
+  "phone": "12345"
+}
+
+
+### 6.4 修改个人信息：改成别人的手机号
+# 期望：code=1006。13800000004 是 seller01 的号
+PUT {{host}}/api/auth/profile
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+Content-Type: application/json
+
+{
+  "phone": "13800000004"
+}
+
+
+### 6.5 修改个人信息：空请求体
+# 期望：code=200，任何字段都不变。全空不能拼出非法的 UPDATE 语句
+PUT {{host}}/api/auth/profile
+Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
+Content-Type: application/json
+
+{}
+
+
+### 6.6 修改个人信息：未登录
+# 期望：HTTP 401
+PUT {{host}}/api/auth/profile
+Content-Type: application/json
+
+{
+  "nickname": "匿名"
+}
+
+
 ### 7. 不带 token → HTTP 401
 # 期望：HTTP 状态码 401
 GET {{host}}/api/auth/me
@@ -115,6 +217,6 @@ Authorization: Bearer {{buyerLogin.response.body.$.data.token}}
 ### ============================================================
 ### 注意事项
 ### 1. 请求 6 以后依赖 request 1 的结果，请先点 1（IDEA 会自动记录响应）
-### 2. 同一文件内可以引用前面请求的响应，格式见上面第 6 条
+### 2. 同一文件内可以引用前面请求的响应，格式见上面第 6 条与第 6.1 条
 ### 3. 想重置演示账号密码：见 backend/README.md 的「五、演示账号」
 ### ============================================================

@@ -18,6 +18,8 @@ public enum ResultCode_胡欣怡 {
     ACCOUNT_DISABLED(1002, "账号已被禁用"),
     STOCK_NOT_ENOUGH(1003, "库存不足"),
     STATUS_NOT_ALLOWED(1004, "当前状态不允许该操作"),
+    USERNAME_TAKEN(1005, "用户名已被注册"),
+    PHONE_TAKEN(1006, "手机号已被注册"),
 
     SYSTEM_ERROR(500, "系统繁忙，请稍后重试");
 

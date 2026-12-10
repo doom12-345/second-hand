@@ -32,7 +32,9 @@
 | `/api/ping` | GET | 已实现 |
 | `/api/health` | GET | 已实现 |
 | `/api/auth/login` | POST | 已实现 |
+| `/api/auth/register` | POST | 已实现 |
 | `/api/auth/me` | GET | 已实现 |
+| `/api/auth/profile` | PUT | 已实现 |
 | `/api/auth/admin-check` | GET | 已实现，用于验证角色注解 |
 | `/api/home/hot-books` | GET | 已实现 |
 | `/api/home/hot-books/refresh` | POST | 已实现 |
@@ -339,6 +341,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 | 接口 | 说明 |
 |---|---|
 | `/api/auth/login` | 登录接口本身 |
+| `/api/auth/register` | 注册接口，新用户此时还没有账号 |
 | `/api/health`、`/api/ping` | 健康检查 |
 | `/api/home/hot-books` | 首页热门图书，游客需可访问，精确匹配而非前缀匹配 |
 | `/api/public/**` | 唯一整段放行的前缀 |
@@ -548,11 +551,13 @@ cd backend
 mvn test
 ```
 
-当前共 86 个用例，全部通过，其中 1 个按条件跳过。
+当前共 107 个用例，执行的用例全部通过，其中 13 个按条件跳过，跳过原因见本节末尾。
 
 | 测试类 | 用例数 | 覆盖内容 |
 |---|---|---|
 | `AuthApiTest_胡欣怡` | 16 | 登录成功与失败、账号枚举防护、401 与 403、404 与 405、参数校验、OPTIONS 预检、白名单 |
+| `RegisterApiTest_胡欣怡` | 10 | 注册成功与直接签发 token、密文落库、注册后可登录、重复用户名与手机号、非法输入拦截、拒绝注册管理员 |
+| `ProfileApiTest_胡欣怡` | 11 | 改昵称与改手机号、旧号释放、手机号与他人重复、提交自己的号不算重复、字段规则与注册一致、空请求体不改数据、请求体带他人 id 无法越权 |
 | `HomeApiTest_胡欣怡` | 8 | 游客浏览、字段泄露检查、首次回源与二次命中、清缓存生效、缓存与查库结果一致、越权访问 |
 | `CacheServiceTest_胡欣怡` | 8 | 存取往返、集合类型不丢失、空标记、过期、删除、命中率统计 |
 | `JwtUtilTest_胡欣怡` | 7 | 签名篡改、过期、alg 降级、伪造 token |
@@ -566,7 +571,7 @@ mvn test
 
 前置条件：数据库已初始化，`application-local.yml` 已填写密码。
 
-Redis 非硬性依赖。未启动 Redis 时，与缓存相关的 8 个用例标记为跳过，构建仍为成功状态。验证方式：`mvn test -Dspring.data.redis.port=1`。
+Redis 非硬性依赖。未启动 Redis 时，与缓存相关的 12 个用例标记为跳过，构建仍为成功状态。验证方式：`mvn test -Dspring.data.redis.port=1`。
 
 ### 9.2 手工测试脚本
 
